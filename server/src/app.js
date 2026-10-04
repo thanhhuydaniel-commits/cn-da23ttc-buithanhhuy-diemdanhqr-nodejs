@@ -7,6 +7,8 @@ const {
 
 const authRoutes = require("./routes/authRoutes");
 
+const studentClassRoutes = require("./routes/studentClassRoutes");
+
 const app = express();
 
 app.use(express.json());
@@ -30,6 +32,7 @@ app.get("/api/auth/csrf-token", (req, res) => {
 // Các API thay đổi dữ liệu sẽ được đặt sau middleware này.
 app.use(csrfSynchronisedProtection);
 app.use("/api/auth", authRoutes);
+app.use("/api/student-classes", studentClassRoutes);
 
 // Middleware xử lý lỗi phải đặt cuối cùng.
 app.use((error, req, res, next) => {
