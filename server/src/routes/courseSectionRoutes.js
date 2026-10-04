@@ -12,16 +12,22 @@ const {
   getCourseSectionStudents,
 } = require("../controllers/enrollmentController");
 
+const {
+  openAttendanceSession,
+  getAttendanceSessions,
+  closeAttendanceSession,
+} = require("../controllers/attendanceSessionController");
+
 const router = express.Router();
 
-// Các API bên dưới yêu cầu đăng nhập tài khoản giảng viên.
+// Các API bên dưới chỉ dành cho giảng viên đã đăng nhập.
 router.use(requireAuth, requireRole("LECTURER"));
 
-// Tạo và xem lớp học phần.
+// Lớp học phần.
 router.post("/", createCourseSection);
 router.get("/", getMyCourseSections);
 
-// Thêm sinh viên từ lớp sinh viên và xem danh sách.
+// Danh sách sinh viên.
 router.post(
   "/:courseSectionId/students/import",
   importStudentsFromClass
@@ -30,6 +36,22 @@ router.post(
 router.get(
   "/:courseSectionId/students",
   getCourseSectionStudents
+);
+
+// Phiên điểm danh.
+router.post(
+  "/:courseSectionId/attendance-sessions",
+  openAttendanceSession
+);
+
+router.get(
+  "/:courseSectionId/attendance-sessions",
+  getAttendanceSessions
+);
+
+router.patch(
+  "/:courseSectionId/attendance-sessions/:sessionId/close",
+  closeAttendanceSession
 );
 
 module.exports = router;
