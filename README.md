@@ -12,8 +12,8 @@
 - **MSSV:** `110123104`
 - **Lớp:** `DA23TTC`
 - **Email:** `thanhhuydaniel@gmail.com`
-- **Số điện thoại:** `[Điền số điện thoại của bạn]`
-- **Giảng viên hướng dẫn:** `[Điền tên GVHD]`
+- **Số điện thoại:** `0961674681`
+- **Giảng viên hướng dẫn:** `Nguyễn Khắc Quốc`
 
 ---
 
