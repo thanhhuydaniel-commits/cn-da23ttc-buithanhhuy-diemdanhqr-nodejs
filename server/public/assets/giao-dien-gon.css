@@ -1,0 +1,141 @@
+:root {
+  background: #f6f7f8;
+  color: #20252b;
+  --bg: #f6f7f8;
+}
+
+/* Hide introductory copy while retaining labels, feedback and confirmations. */
+.ui-guide,
+.eyebrow:not([id]),
+.class-selection-hint,
+.admin-eyebrow,
+.admin-sidebar-title,
+.admin-sidebar-note,
+.admin-sidebar nav a span,
+.admin-page-heading p,
+.admin-footnote,
+.student-shell .qr-art,
+.student-shell .welcome h2,
+.student-shell .welcome p,
+.student-shell .welcome a span,
+.student-shell .scan-panel h2,
+.student-shell #camera-placeholder span,
+.student-shell .scan-tips,
+.student-shell .history-note,
+.student-shell .updated,
+.student-nav a span {
+  display: none;
+}
+
+.message:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+:is(.card, .panel, .stat, .course-card, .course-form-modal),
+.teacher-shell .card,
+.admin-shell dialog {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.card,
+.panel {
+  padding: 16px;
+}
+
+:is(button, .button, input, select, textarea),
+.course-form-actions button {
+  border-radius: 5px;
+}
+
+:is(.view-heading, .page-heading, .admin-page-heading) h1,
+.shell h1 {
+  font-size: 24px;
+  letter-spacing: normal;
+}
+
+.qa-account-bar {
+  margin-bottom: 12px;
+}
+
+.teacher-topline,
+.view-heading,
+.page-heading,
+.admin-page-heading {
+  margin-bottom: 14px;
+}
+
+.teacher-topline {
+  margin-top: 0;
+}
+
+/* The overview already names the current screen. Keep the link in detail views. */
+#teacher-app:has(#home-view:not([hidden])) #home-link {
+  visibility: hidden;
+}
+
+.admin-sidebar {
+  background: #fff;
+  padding-top: 20px;
+}
+
+.admin-sidebar nav a {
+  border-radius: 5px;
+}
+
+.admin-table th {
+  font-size: 13px;
+  letter-spacing: normal;
+  padding-block: 10px;
+}
+
+.excel-template {
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: #f7f8f9;
+}
+
+.stat {
+  padding: 12px;
+}
+
+.stat strong {
+  font-size: 22px;
+  margin-top: 3px;
+}
+
+.student-shell {
+  padding-top: 16px;
+  padding-bottom: 72px;
+}
+
+.student-shell .welcome {
+  padding: 0;
+  margin-bottom: 14px;
+  background: none;
+  border-radius: 0;
+}
+
+.student-shell .welcome .button {
+  color: #fff;
+  background: #086777;
+  border-color: #086777;
+}
+
+.student-shell .welcome .button:hover {
+  background: #065764;
+}
+
+.student-shell .stats,
+.student-shell .panel {
+  margin-bottom: 14px;
+}
+
+.student-shell .course-card {
+  padding: 14px;
+}
+
+.student-nav a {
+  padding-block: 8px;
+}

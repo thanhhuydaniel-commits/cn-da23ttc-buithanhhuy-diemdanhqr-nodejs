@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tvu-navy: #002855;
+  --color-tvu-cyan: #0288d1;
+  --color-tvu-action: #0759a2;
+  --color-tvu-action-hover: #064985;
+  --color-tvu-sky: #29b6f6;
+  --color-tvu-ink: #152a42;
+  --color-tvu-muted: #4e647b;
+  --color-tvu-line: #dce5ee;
+  --color-tvu-canvas: #f4f6f9;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: #f4f6f9;
+    color: #152a42;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

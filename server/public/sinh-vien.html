@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#002855">
+  <title>Sinh viên · Điểm danh QR</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link id="giao-dien-gon" rel="stylesheet" href="/assets/giao-dien-gon.css">
+  <link rel="stylesheet" href="/assets/sinh-vien.css">
+  <script src="/assets/giao-dien.js"></script>
+  <script src="/vendor/html5-qrcode.min.js" defer></script>
+  <script src="/assets/auth-ui.js" defer></script>
+  <script src="/assets/sinh-vien.js" defer></script>
+</head>
+<body class="student-page">
+  <header id="qa-account-bar" class="qa-account-bar"></header>
+  <nav id="student-nav" class="student-nav" aria-label="Điều hướng sinh viên" hidden>
+    <a href="#/" data-view="home"><span class="nav-icon nav-icon--home" aria-hidden="true"></span>Học phần</a>
+    <a href="#/scan" data-view="scan"><span class="nav-icon nav-icon--scan" aria-hidden="true"></span>Quét QR</a>
+    <a href="#/history" data-view="history"><span class="nav-icon nav-icon--history" aria-hidden="true"></span>Lịch sử</a>
+  </nav>
+  <main class="student-shell">
+    <p id="global-status" class="notice" role="status" aria-live="polite">Đang tải dữ liệu điểm danh…</p>
+    <button id="retry-student" class="primary" type="button" hidden>Thử lại</button>
+    <div id="student-content" hidden>
+      <header class="page-heading">
+        <div>
+          <h1 id="page-title" tabindex="-1">Tổng quan điểm danh</h1>
+          <p id="profile" class="student-profile"></p>
+        </div>
+        <button id="refresh" class="refresh-button" type="button">Tải lại</button>
+      </header>
+
+      <section id="home-view" aria-label="Học phần">
+        <section class="attendance-hero" aria-labelledby="attendance-title">
+          <div class="attendance-intro">
+            <div class="attendance-symbol" aria-hidden="true"><span class="nav-icon nav-icon--scan"></span></div>
+            <h2 id="attendance-title" tabindex="-1">Điểm danh buổi học</h2>
+          </div>
+          <div id="open-panel" class="attendance-sessions" hidden>
+            <h3 class="open-heading">Buổi đang mở</h3>
+            <div id="open-sessions"></div>
+          </div>
+          <div id="no-open-sessions" class="attendance-sessions attendance-empty" hidden>
+            <p>Hãy chờ giảng viên mở buổi điểm danh.</p>
+            <button id="refresh-sessions" class="primary" type="button">Tải lại danh sách</button>
+          </div>
+        </section>
+
+        <div id="stats" class="stats" aria-label="Tổng quan điểm danh"></div>
+
+        <section class="panel courses-panel" aria-labelledby="courses-title">
+          <div class="section-heading">
+            <h2 id="courses-title">Lớp học phần của tôi</h2>
+            <p id="course-count" class="result-count"></p>
+          </div>
+          <div class="filters">
+            <div>
+              <label for="course-search">Tìm lớp học phần</label>
+              <input id="course-search" type="search" placeholder="Tên môn, mã môn hoặc nhóm">
+            </div>
+            <div>
+              <label for="semester-filter">Học kỳ</label>
+              <select id="semester-filter"><option value="">Tất cả học kỳ</option></select>
+            </div>
+          </div>
+          <div id="course-list" class="course-grid"></div>
+        </section>
+      </section>
+
+      <section id="scan-view" hidden aria-label="Quét QR">
+        <div class="scan-layout">
+          <section class="panel scan-panel" aria-labelledby="scan-title">
+            <h2 id="scan-title">Mã QR của giảng viên</h2>
+            <p id="scan-context" class="muted"></p>
+            <div class="scan-actions">
+              <button id="start-camera" type="button" class="primary" aria-describedby="scan-hint">Bật camera</button>
+              <button id="stop-camera" type="button" hidden>Dừng camera</button>
+            </div>
+            <p id="scan-status" class="notice" role="status" aria-live="polite"></p>
+            <a id="choose-session" class="button primary" href="#/" hidden>Chọn buổi khác</a>
+            <div id="reader-wrap">
+              <div id="reader"></div>
+              <div id="camera-placeholder" aria-hidden="true">
+                <div class="scan-frame"><span class="nav-icon nav-icon--scan"></span></div>
+                <p id="scan-hint">Hướng camera vào mã QR đang chiếu.</p>
+              </div>
+            </div>
+            <details class="test-input">
+              <summary>Thử bằng dữ liệu QR</summary>
+              <label for="qr-text">Dữ liệu QR</label>
+              <textarea id="qr-text" rows="3" maxlength="1000"></textarea>
+              <button id="submit-qr" type="button">Gửi điểm danh</button>
+            </details>
+          </section>
+          <section id="receipt" class="panel receipt" hidden aria-live="polite"></section>
+        </div>
+      </section>
+
+      <section id="history-view" hidden aria-label="Lịch sử điểm danh">
+        <section class="panel history-panel" aria-labelledby="history-title">
+          <div class="section-heading">
+            <h2 id="history-title" tabindex="-1">Kết quả các buổi học</h2>
+            <p id="history-count" class="result-count"></p>
+          </div>
+          <a id="history-all" class="button" href="#/history" hidden>Quay về danh sách lịch sử</a>
+          <div id="history-filters" class="filters history-filters">
+            <div>
+              <label for="history-semester">Học kỳ</label>
+              <select id="history-semester"><option value="">Tất cả học kỳ</option></select>
+            </div>
+            <div>
+              <label for="history-course">Lớp học phần</label>
+              <select id="history-course"><option value="">Tất cả lớp học phần</option></select>
+            </div>
+            <div>
+              <label for="history-result">Kết quả</label>
+              <select id="history-result">
+                <option value="">Tất cả kết quả</option>
+                <option value="PRESENT">Có mặt</option>
+                <option value="ABSENT">Vắng</option>
+                <option value="NOT_RECORDED">Chưa điểm danh</option>
+              </select>
+            </div>
+          </div>
+          <div id="history-list"></div>
+          <p class="small muted history-note">Nếu kết quả có sai sót, hãy liên hệ giảng viên.</p>
+        </section>
+      </section>
+
+      <p id="updated-at" class="updated muted small"></p>
+    </div>
+  </main>
+</body>
+</html>

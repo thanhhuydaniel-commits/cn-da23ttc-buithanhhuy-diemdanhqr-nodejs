@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#002855">
+  <title>Đổi mật khẩu · Điểm danh QR</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/dang-nhap.css">
+  <link rel="stylesheet" href="/assets/doi-mat-khau.css">
+  <script src="/assets/auth-ui.js" defer></script>
+  <script src="/assets/doi-mat-khau.js" defer></script>
+</head>
+<body class="login-page password-page">
+  <header id="qa-account-bar" class="qa-account-bar"></header>
+  <main class="login-shell">
+    <section class="card auth-card login-card password-card" aria-labelledby="password-heading">
+      <header class="login-header">
+        <h1 id="password-heading" class="login-title">Đổi mật khẩu</h1>
+        <p class="login-subtitle">Bạn sẽ cần đăng nhập lại sau khi lưu.</p>
+      </header>
+
+      <form id="password-form" class="login-form" method="post" novalidate>
+        <label class="login-field">
+          Mật khẩu hiện tại
+          <input name="currentPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="login-field">
+          Mật khẩu mới
+          <input name="newPassword" type="password" autocomplete="new-password" aria-describedby="password-rules" minlength="8" required>
+          <span id="password-rules" class="password-rules">Ít nhất 8 ký tự, tối đa 72 byte.</span>
+        </label>
+        <label class="login-field">
+          Nhập lại mật khẩu mới
+          <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+
+        <div class="password-actions">
+          <button id="save" class="primary" type="submit" disabled>Lưu mật khẩu</button>
+          <a class="button" href="/">Về trang chủ</a>
+        </div>
+      </form>
+
+      <p id="password-status" class="message login-status" role="status" aria-live="polite" data-kind="pending">Đang kiểm tra phiên đăng nhập…</p>
+      <button id="password-retry" type="button" hidden>Thử lại</button>
+    </section>
+  </main>
+</body>
+</html>

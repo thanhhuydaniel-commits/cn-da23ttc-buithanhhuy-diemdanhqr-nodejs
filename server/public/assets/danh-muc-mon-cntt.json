@@ -1,0 +1,996 @@
+{
+  "source": "Danh mục CNTT tổng hợp từ tiến trình và danh sách môn đã học do người dùng cung cấp, khóa 2023–2027. Đã bỏ các học phần quốc phòng/quân sự và Chuyên đề SHĐK 0 tín chỉ; giữ các kỹ năng mềm cũ. Không lưu điểm hoặc nhóm học cá nhân.",
+  "subjects": [
+    {
+      "code": "110001",
+      "name": "Đại số tuyến tính",
+      "credits": 2,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "110042",
+      "name": "Vi tích phân A1",
+      "credits": 3,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "180050",
+      "name": "Triết học Mác - Lênin",
+      "credits": 3,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "191.00",
+      "name": "Giáo dục thể chất 1 (Điền kinh)",
+      "credits": 1,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220092",
+      "name": "Nhập môn công nghệ thông tin",
+      "credits": 2,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220228",
+      "name": "Kỹ thuật lập trình",
+      "credits": 4,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "410291",
+      "name": "Anh văn không chuyên 1",
+      "credits": 3,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "450015",
+      "name": "Pháp luật đại cương",
+      "credits": 2,
+      "year": 1,
+      "term": 1,
+      "periods": [
+        {
+          "year": 1,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "110003",
+      "name": "Toán rời rạc",
+      "credits": 2,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150003",
+      "name": "Kỹ năng mềm - Xây dựng Hồ sơ năng lực điện tử",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150004",
+      "name": "Kỹ năng mềm - Đàm phán",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150005",
+      "name": "Kỹ năng mềm - Giải quyết vấn đề",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        },
+        {
+          "year": 1,
+          "term": 3
+        }
+      ]
+    },
+    {
+      "code": "150006",
+      "name": "Kỹ năng mềm - Giao tiếp",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        },
+        {
+          "year": 1,
+          "term": 3
+        }
+      ]
+    },
+    {
+      "code": "150007",
+      "name": "Kỹ năng mềm - Kiểm soát sự căng thẳng",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        },
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "150008",
+      "name": "Kỹ năng mềm - Làm việc nhóm",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150010",
+      "name": "Kỹ năng mềm - Quản lý tài chính cá nhân",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150011",
+      "name": "Kỹ năng mềm - Quản lý thời gian và tổ chức công việc",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150012",
+      "name": "Kỹ năng mềm - Thuyết trình",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150013",
+      "name": "Kỹ năng mềm - Tìm kiếm thông tin và đọc hiểu tài liệu",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150014",
+      "name": "Kỹ năng mềm - Tư duy phản biện",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150015",
+      "name": "Kỹ năng mềm - Tư duy sáng tạo",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150016",
+      "name": "Kỹ năng mềm - Bảo vệ môi trường",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "150018",
+      "name": "Kỹ năng mềm – Khởi nghiệp",
+      "credits": 0.67,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "170011",
+      "name": "Tiếng Việt thực hành",
+      "credits": 2,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "180051",
+      "name": "Kinh tế chính trị Mác - Lênin",
+      "credits": 2,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "192.13",
+      "name": "Giáo dục thể chất 2 (Cầu lông)",
+      "credits": 1,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220233",
+      "name": "Đại số đại cương",
+      "credits": 2,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220234",
+      "name": "Cấu trúc dữ liệu và giải thuật",
+      "credits": 4,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "290000",
+      "name": "Phương pháp nghiên cứu khoa học",
+      "credits": 2,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "410292",
+      "name": "Anh văn không chuyên 2",
+      "credits": 4,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "640033",
+      "name": "Logic học đại cương",
+      "credits": 2,
+      "year": 1,
+      "term": 2,
+      "periods": [
+        {
+          "year": 1,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "193.15",
+      "name": "Giáo dục thể chất 3 (bóng chuyền)",
+      "credits": 1,
+      "year": 1,
+      "term": 3,
+      "periods": [
+        {
+          "year": 1,
+          "term": 3
+        }
+      ]
+    },
+    {
+      "code": "110002",
+      "name": "Vi tích phân A2",
+      "credits": 2,
+      "year": 2,
+      "term": 1,
+      "periods": [
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "110079",
+      "name": "Kiến trúc máy tính",
+      "credits": 3,
+      "year": 2,
+      "term": 1,
+      "periods": [
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "180052",
+      "name": "Chủ nghĩa xã hội khoa học",
+      "credits": 2,
+      "year": 2,
+      "term": 1,
+      "periods": [
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220096",
+      "name": "Cơ sở dữ liệu",
+      "credits": 3,
+      "year": 2,
+      "term": 1,
+      "periods": [
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220099",
+      "name": "Lập trình hướng đối tượng",
+      "credits": 3,
+      "year": 2,
+      "term": 1,
+      "periods": [
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220100",
+      "name": "Lý thuyết đồ thị",
+      "credits": 3,
+      "year": 2,
+      "term": 1,
+      "periods": [
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "410293",
+      "name": "Anh văn không chuyên 3",
+      "credits": 3,
+      "year": 2,
+      "term": 1,
+      "periods": [
+        {
+          "year": 2,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "110057",
+      "name": "Quy hoạch tuyến tính",
+      "credits": 2,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "120004",
+      "name": "Vật lý đại cương",
+      "credits": 2,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "180001",
+      "name": "Tư tưởng Hồ Chí Minh",
+      "credits": 2,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220018",
+      "name": "Mạng máy tính",
+      "credits": 3,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220101",
+      "name": "Hệ điều hành",
+      "credits": 3,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220236",
+      "name": "Thiết kế Web",
+      "credits": 3,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220237",
+      "name": "Lý thuyết xếp hàng",
+      "credits": 2,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220250",
+      "name": "Anh văn chuyên ngành công nghệ thông tin",
+      "credits": 3,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "410294",
+      "name": "Anh văn không chuyên 4",
+      "credits": 3,
+      "year": 2,
+      "term": 2,
+      "periods": [
+        {
+          "year": 2,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "180053",
+      "name": "Lịch sử Đảng Cộng sản Việt Nam",
+      "credits": 2,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220034",
+      "name": "Chuyên đề Linux",
+      "credits": 3,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220086",
+      "name": "Lập trình ứng dụng trên Windows",
+      "credits": 3,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220239",
+      "name": "Phân tích và thiết kế hệ thống thông tin",
+      "credits": 3,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220241",
+      "name": "Đồ họa ứng dụng",
+      "credits": 3,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220265",
+      "name": "Thực tập đồ án cơ sở ngành",
+      "credits": 3,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220267",
+      "name": "Điện toán đám mây",
+      "credits": 3,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "320045",
+      "name": "Thống kê và phân tích dữ liệu",
+      "credits": 3,
+      "year": 3,
+      "term": 1,
+      "periods": [
+        {
+          "year": 3,
+          "term": 1
+        },
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220055",
+      "name": "Công nghệ phần mềm",
+      "credits": 3,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220060",
+      "name": "Hệ quản trị cơ sở dữ liệu",
+      "credits": 3,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220071",
+      "name": "Lập trình thiết bị di động",
+      "credits": 3,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220126",
+      "name": "An toàn và bảo mật thông tin",
+      "credits": 3,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220242",
+      "name": "Cơ sở trí tuệ nhân tạo",
+      "credits": 3,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220269",
+      "name": "Khai phá dữ liệu",
+      "credits": 3,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "420000",
+      "name": "Kỹ thuật XD & ban hành văn bản",
+      "credits": 2,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "430000",
+      "name": "Nguyên lý kế toán",
+      "credits": 2,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "450006",
+      "name": "Tâm lý học đại cương",
+      "credits": 2,
+      "year": 3,
+      "term": 2,
+      "periods": [
+        {
+          "year": 3,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220078",
+      "name": "Quản trị dự án công nghệ thông tin",
+      "credits": 3,
+      "year": 3,
+      "term": 3,
+      "periods": [
+        {
+          "year": 3,
+          "term": 3
+        }
+      ]
+    },
+    {
+      "code": "220057",
+      "name": "Xử lý ảnh",
+      "credits": 3,
+      "year": 4,
+      "term": 1,
+      "periods": [
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220120",
+      "name": "Xây dựng phần mềm hướng đối tượng",
+      "credits": 3,
+      "year": 4,
+      "term": 1,
+      "periods": [
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220243",
+      "name": "Phát triển ứng dụng Web với mã nguồn mở",
+      "credits": 3,
+      "year": 4,
+      "term": 1,
+      "periods": [
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220245",
+      "name": "Tương tác người - máy",
+      "credits": 3,
+      "year": 4,
+      "term": 1,
+      "periods": [
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220248",
+      "name": "Máy học ứng dụng",
+      "credits": 3,
+      "year": 4,
+      "term": 1,
+      "periods": [
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220266",
+      "name": "Thực tập đồ án chuyên ngành",
+      "credits": 3,
+      "year": 4,
+      "term": 1,
+      "periods": [
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "220268",
+      "name": "Phát triển ứng dụng hướng dịch vụ",
+      "credits": 3,
+      "year": 4,
+      "term": 1,
+      "periods": [
+        {
+          "year": 4,
+          "term": 1
+        }
+      ]
+    },
+    {
+      "code": "000002",
+      "name": "Đồ án tốt nghiệp",
+      "credits": 7,
+      "year": 4,
+      "term": 2,
+      "periods": [
+        {
+          "year": 4,
+          "term": 2
+        }
+      ]
+    },
+    {
+      "code": "220027",
+      "name": "Quản trị mạng",
+      "credits": 4,
+      "year": 4,
+      "term": 2,
+      "periods": [
+        {
+          "year": 4,
+          "term": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#002855">
+  <title>Quản trị · Điểm danh QR</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link id="giao-dien-gon" rel="stylesheet" href="/assets/giao-dien-gon.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+  <script src="/assets/giao-dien.js"></script>
+  <script src="/assets/admin-tao-lop.js" defer></script>
+  <script src="/assets/admin-chuyen-lop.js" defer></script>
+  <script src="/assets/auth-ui.js" defer></script>
+  <script src="/assets/admin-lop-sinh-vien.js" defer></script>
+  <script src="/assets/admin.js" defer></script>
+  <script src="/assets/nhap-sinh-vien.js" defer></script>
+  <script src="/assets/admin-danh-muc.js" defer></script>
+</head>
+<body class="admin-page">
+<header id="qa-account-bar" class="qa-account-bar"></header>
+<nav class="admin-nav" aria-label="Chức năng quản trị">
+    <div class="admin-nav-links">
+      <a href="#tai-khoan" data-admin-nav="tai-khoan" class="admin-nav-item">
+        <span class="admin-nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span class="admin-nav-label">Tài khoản</span>
+      </a>
+      <a href="#lop-sinh-vien" data-admin-nav="lop-sinh-vien" class="admin-nav-item">
+        <span class="admin-nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </span>
+        <span class="admin-nav-label">Lớp sinh viên</span>
+      </a>
+      <a href="#nhap-excel" data-admin-nav="nhap-excel" class="admin-nav-item">
+        <span class="admin-nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </span>
+        <span class="admin-nav-label">Nhập Excel</span>
+      </a>
+      <a href="#mon-hoc" data-admin-nav="mon-hoc" class="admin-nav-item">
+        <span class="admin-nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <span class="admin-nav-label">Môn học</span>
+      </a>
+    </div>
+  </nav>
+<main class="admin-shell">
+  <div class="admin-main">
+    <p id="qa-auth-status" class="message" role="status"></p>
+
+    <section data-admin-panel="tai-khoan" aria-labelledby="accounts-title">
+      <header class="admin-page-heading">
+        <div>
+          <h1 id="accounts-title">Quản lý tài khoản</h1>
+        </div>
+        <button class="primary btn-create-user" type="button" data-open-admin="create-dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Tạo tài khoản
+        </button>
+      </header>
+
+      <div id="accounts-recovery" class="admin-recovery" hidden>
+        <p id="accounts-recovery-message" class="message" role="status" aria-live="polite"></p>
+        <button id="accounts-retry" type="button">Thử lại</button>
+      </div>
+      <section class="admin-stats" aria-label="Tổng quan tài khoản">
+        <div class="admin-stat">
+          <span>Tổng tài khoản</span>
+          <strong id="kpi-total-accounts">—</strong>
+        </div>
+        <div class="admin-stat admin-stat--students">
+          <span>Sinh viên hoạt động</span>
+          <strong id="kpi-active-students">—</strong>
+          <span class="stat-note"><span id="kpi-classes-count">—</span> lớp sinh viên</span>
+        </div>
+        <div class="admin-stat admin-stat--lecturers">
+          <span>Giảng viên</span>
+          <strong id="kpi-lecturers-count">—</strong>
+        </div>
+        <div class="admin-stat admin-stat--attention">
+          <span>Đã khóa hoặc xóa</span>
+          <strong id="kpi-locked-count">—</strong>
+        </div>
+      </section>
+
+      <div class="card admin-card">
+        <div class="admin-smart-tabs" role="group" aria-label="Lọc theo vai trò">
+          <button type="button" class="smart-tab-item active" data-role-tab="" aria-pressed="true">
+            <span class="tab-text">Tất cả tài khoản</span>
+          </button>
+          <button type="button" class="smart-tab-item" data-role-tab="STUDENT" aria-pressed="false">
+            <span class="tab-text">Sinh viên</span>
+          </button>
+          <button type="button" class="smart-tab-item" data-role-tab="LECTURER" aria-pressed="false">
+            <span class="tab-text">Giảng viên</span>
+          </button>
+        </div>
+
+        <form id="filter-form" class="admin-filters">
+          <div class="filter-field filter-search-field">
+            <label for="search">Tìm tài khoản</label>
+            <div class="search-input-wrapper">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="search" type="search" placeholder="Họ tên, email hoặc MSSV" maxlength="120" autocomplete="off" autocorrect="off" spellcheck="false">
+              <div id="search-suggestions" class="search-suggestions-popover" hidden>
+                <div class="suggestions-header">Tài khoản gợi ý</div>
+                <div id="suggestions-list" class="suggestions-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-role">Vai trò</label>
+            <select id="filter-role">
+              <option value="">Tất cả vai trò</option>
+              <option value="STUDENT">Sinh viên</option>
+              <option value="LECTURER">Giảng viên</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-class">Lớp sinh viên</label>
+            <select id="filter-class">
+              <option value="">Tất cả các lớp</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="filter-status">Trạng thái</label>
+            <select id="filter-status">
+              <option value="">Tất cả (chưa xóa)</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="locked">Đã khóa</option>
+              <option value="ended">Ngừng do kết thúc lớp</option>
+              <option value="deleted">Đã xóa vào thùng rác</option>
+            </select>
+          </div>
+
+          <div class="actions filter-actions">
+            <button class="primary btn-filter-submit" type="submit">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              Tìm kiếm
+            </button>
+            <button id="clear-filter" class="btn-filter-clear" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+              Bỏ lọc
+            </button>
+          </div>
+        </form>
+
+        <div id="bulk-actions-bar" class="bulk-actions-bar" hidden>
+          <div class="bulk-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            <span id="bulk-selected-count">Đã chọn 0 tài khoản</span>
+          </div>
+          <div class="bulk-buttons">
+            <button type="button" id="bulk-lock-btn" class="btn-bulk btn-bulk-lock">Khóa tài khoản đã chọn</button>
+            <button type="button" id="bulk-unlock-btn" class="btn-bulk btn-bulk-unlock">Mở khóa đã chọn</button>
+            <button type="button" id="bulk-clear-btn" class="btn-bulk btn-bulk-clear">Bỏ chọn</button>
+          </div>
+        </div>
+
+        <p id="accounts-message" class="message" role="status" aria-live="polite"></p>
+        <p class="table-scroll-hint">Vuốt ngang để xem các cột.</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách tài khoản">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col" class="th-checkbox">
+                  <input type="checkbox" id="select-all-accounts" title="Chọn tất cả tài khoản trang này" aria-label="Chọn tất cả">
+                </th>
+                <th scope="col">Họ tên & Email</th>
+                <th scope="col">Vai trò</th>
+                <th scope="col">MSSV</th>
+                <th scope="col">Lớp sinh viên</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col" class="th-actions">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="account-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-pagination-wrapper">
+          <div class="pagination-left">
+            <label class="page-size-label" for="page-size-select">
+              Hiển thị
+              <select id="page-size-select" class="page-size-select">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              dòng/trang
+            </label>
+            <span id="pagination-summary" class="pagination-summary">Đang tải danh sách...</span>
+          </div>
+          <div class="pagination">
+            <button id="first-page" type="button" aria-label="Về trang đầu tiên">«</button>
+            <button id="previous" type="button">Trước</button>
+            <span id="page-info">Trang 1 / 1</span>
+            <button id="next" type="button">Sau</button>
+            <button id="last-page" type="button" aria-label="Đến trang cuối cùng">»</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="admin-footnote">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        Tìm và khôi phục tài khoản trong bộ lọc “Đã xóa”.
+      </p>
+      <p id="create-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section data-admin-panel="lop-sinh-vien" aria-labelledby="classes-title" hidden>
+      <header class="admin-page-heading">
+        <div>
+          <h1 id="classes-title">Lớp sinh viên</h1>
+        </div>
+        <button class="primary" type="button" id="class-create-open">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Tạo lớp mới
+        </button>
+      </header>
+
+      <div class="card admin-card">
+        <div class="toolbar">
+          <label class="admin-search">
+            Tìm kiếm lớp
+            <input id="admin-class-search" type="search" placeholder="Mã lớp hoặc tên lớp" autocomplete="off">
+          </label>
+          <label class="admin-search">
+            Trạng thái lớp
+            <select id="admin-class-status">
+              <option value="">Tất cả trạng thái</option>
+              <option value="ACTIVE">Đang hoạt động</option>
+              <option value="CLOSED">Đã kết thúc khóa</option>
+              <option value="PENDING">Đang chờ xử lý</option>
+            </select>
+          </label>
+        </div>
+        <p id="class-message" class="message" role="status" aria-live="polite"></p>
+        <p class="table-scroll-hint">Vuốt ngang để xem các cột.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách lớp sinh viên">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Lớp sinh viên</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="class-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section data-admin-panel="nhap-excel" aria-labelledby="excel-title" hidden>
+      <header class="admin-page-heading">
+        <div>
+          <h1 id="excel-title">Nhập sinh viên từ Excel</h1>
+        </div>
+      </header>
+      <div class="card admin-card">
+        <div class="excel-template">
+          <div class="excel-template-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M10 9H8"/></svg>
+          </div>
+          <div>
+            <strong>Danh sách từ TTSV hoặc mẫu TVU</strong>
+            <span>Tệp .xlsx, tối đa 500 sinh viên và 2 MB. Đặt cột MSSV ở dạng văn bản.</span>
+          </div>
+        </div>
+        <details class="muted excel-rules">
+          <summary>Quy tắc tạo tài khoản</summary>
+          <ul>
+            <li>Tạo lớp còn thiếu theo mã và tên trong tệp.</li>
+            <li>Email mặc định là <code>MSSV@st.tvu.edu.vn</code>.</li>
+            <li>Mật khẩu ban đầu là MSSV. Sinh viên được nhắc đổi mật khẩu khi đăng nhập lần đầu.</li>
+            <li>Bỏ qua tài khoản đã có.</li>
+          </ul>
+        </details>
+
+        <div class="excel-file-dropzone">
+          <label for="student-import-file">
+            <span class="file-label-text">Chọn tệp dữ liệu Excel (.xlsx)</span>
+            <input id="student-import-file" type="file" accept=".xlsx">
+          </label>
+        </div>
+
+        <div class="actions excel-actions">
+          <button id="student-import-preview" type="button" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Xem trước dữ liệu
+          </button>
+        </div>
+
+        <p id="student-import-message" class="message" role="status" aria-live="polite"></p>
+        <p id="student-import-summary" class="muted"></p>
+        <p class="table-scroll-hint">Vuốt ngang để xem các cột.</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách sinh viên trong tệp">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Dòng Excel</th>
+                <th scope="col">MSSV</th>
+                <th scope="col">Họ tên</th>
+                <th scope="col">Lớp sinh viên trong file</th>
+                <th scope="col">Email TVU</th>
+                <th scope="col">Kết quả kiểm tra</th>
+              </tr>
+            </thead>
+            <tbody id="student-import-rows"></tbody>
+          </table>
+        </div>
+        <div class="actions excel-actions excel-confirm-actions">
+          <button id="student-import-confirm" type="button" class="primary" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Xác nhận nhập sinh viên
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section data-admin-panel="mon-hoc" aria-labelledby="subjects-title" hidden>
+      <header class="admin-page-heading">
+        <div>
+          <h1 id="subjects-title">Danh mục môn học</h1>
+        </div>
+        <div class="actions">
+          <button type="button" data-open-admin="major-dialog">+ Thêm ngành đào tạo</button>
+          <button class="primary" id="new-subject" type="button">+ Thêm môn học</button>
+        </div>
+      </header>
+
+      <div class="card admin-card">
+        <div class="admin-subject-filters">
+          <label>
+            Tìm môn học
+            <input id="admin-subject-search" type="search" placeholder="Mã môn hoặc tên môn" autocomplete="off">
+          </label>
+          <label>
+            Ngành đào tạo
+            <select id="admin-subject-major">
+              <option value="">Tất cả các ngành</option>
+            </select>
+          </label>
+          <label>
+            Trạng thái sử dụng
+            <select id="admin-subject-status">
+              <option value="active">Đang áp dụng</option>
+              <option value="inactive">Đã ngừng áp dụng</option>
+              <option value="">Tất cả trạng thái</option>
+            </select>
+          </label>
+          <button id="subjects-reload" type="button" class="btn-refresh">Tải lại</button>
+        </div>
+
+        <p id="subjects-message" class="message" role="status" aria-live="polite"></p>
+        <p id="subjects-count" class="muted"></p>
+        <p class="table-scroll-hint">Vuốt ngang để xem các cột.</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách môn học">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Mã môn</th>
+                <th scope="col">Tên môn học</th>
+                <th scope="col">Ngành áp dụng</th>
+                <th scope="col">Số tín chỉ</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="subject-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <button id="subjects-previous" type="button">Trước</button>
+          <span id="subjects-page">Trang 1</span>
+          <button id="subjects-next" type="button">Sau</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="class-lifecycle-dialog" aria-labelledby="class-lifecycle-title">
+    <h2 id="class-lifecycle-title">Kết thúc lớp</h2>
+    <p id="class-lifecycle-name" class="muted"></p>
+    <p id="class-lifecycle-message" class="message" role="status"></p>
+    <div id="class-lifecycle-content" hidden>
+      <p id="class-lifecycle-summary" aria-live="polite"></p>
+      <div id="class-lifecycle-students" hidden>
+        <p class="muted">Đánh dấu các sinh viên cần tiếp tục sử dụng tài khoản. Sinh viên trong buổi điểm danh đang mở được đánh dấu sẵn.</p>
+        <div class="toolbar">
+          <label>Tìm sinh viên<input id="class-lifecycle-search" type="search" placeholder="MSSV hoặc họ tên"></label>
+          <label class="inline-check"><input type="checkbox" id="class-lifecycle-kept-only"> Chỉ xem ngoại lệ</label>
+        </div>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">Giữ hoạt động</th><th scope="col">MSSV</th><th scope="col">Họ tên</th><th scope="col">Điểm danh</th></tr></thead>
+          <tbody id="class-lifecycle-rows"></tbody>
+        </table></div>
+        <div class="pagination"><button type="button" id="class-lifecycle-prev">Trước</button><span id="class-lifecycle-page"></span><button type="button" id="class-lifecycle-next">Sau</button></div>
+      </div>
+      <details id="class-lifecycle-history" hidden><summary>Lịch sử xử lý lớp</summary><ul id="class-lifecycle-events"></ul></details>
+      <label>Nhập mã lớp để xác nhận<input id="class-lifecycle-code" autocapitalize="characters" autocomplete="off" maxlength="30"></label>
+    </div>
+    <div class="actions">
+      <button type="button" id="class-lifecycle-reload">Tải lại</button>
+      <button type="button" id="class-lifecycle-cancel">Đóng</button>
+      <button type="button" id="class-lifecycle-confirm" class="primary" disabled>Xác nhận</button>
+    </div>
+  </dialog>
+
+  <dialog id="class-dialog" aria-labelledby="class-dialog-title">
+    <header class="admin-dialog-heading"><h2 id="class-dialog-title">Tạo lớp sinh viên</h2><button type="button" data-close-admin="class-dialog" aria-label="Đóng">×</button></header>
+    <form id="class-form">
+      <label id="class-mode-field">Cách tạo mã<select id="class-mode"><option value="suggested">Gợi ý mã theo ngành</option><option value="manual">Nhập mã theo TTSV</option></select></label>
+      <div id="class-code-guide" class="admin-form-pair">
+        <label>Năm nhập học<input id="class-cohort" type="number" min="1900" max="2099" step="1" placeholder="2023"></label>
+        <label>Ngành<select id="class-major"><option value="TT">Công nghệ thông tin</option><option value="LA">Luật</option></select></label>
+        <label id="class-branch-field" hidden>Chuyên ngành<select id="class-branch"><option value="">Chưa chọn chuyên ngành</option><option value="LHS">Luật hình sự</option></select></label>
+        <label>Nhóm (tùy chọn)<select id="class-group"><option value="">Không có nhóm</option></select></label>
+        <label>Tiền tố<input id="class-prefix" value="DA" maxlength="6" pattern="[A-Za-z]{1,6}" autocomplete="off"></label>
+      </div>
+      <label>Mã lớp<input id="class-code" name="code" placeholder="DA23TTA" aria-describedby="class-code-hint" required></label>
+      <p id="class-code-hint" class="message" role="status"></p>
+      <label>Tên lớp<input id="class-name" name="name" maxlength="120" placeholder="Công nghệ thông tin A khóa 2023" required></label>
+      <p id="class-dialog-message" class="message" role="status" aria-live="polite"></p>
+      <div class="actions dialog-actions">
+        <button type="button" data-close-admin="class-dialog">Hủy</button>
+        <button class="primary" id="class-save">Tạo lớp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="class-transfer-dialog" aria-labelledby="class-transfer-title">
+    <header class="admin-dialog-heading"><h2 id="class-transfer-title">Chuyển sinh viên sang lớp khác</h2><button type="button" data-close-admin="class-transfer-dialog" aria-label="Đóng">×</button></header>
+    <p id="class-transfer-source"></p>
+    <p id="class-transfer-message" class="message" role="status" aria-live="polite"></p>
+    <div id="class-transfer-content" hidden>
+      <div id="class-transfer-selection">
+        <label>Lớp đích<input id="class-transfer-target" type="search" list="class-transfer-options" placeholder="Nhập mã lớp đang hoạt động" autocomplete="off"></label>
+        <datalist id="class-transfer-options"></datalist>
+        <details><summary>Dán danh sách MSSV</summary>
+          <label>MSSV cách nhau bằng dấu cách, dấu phẩy hoặc xuống dòng<textarea id="class-transfer-paste" rows="3" maxlength="100000"></textarea></label>
+          <button id="class-transfer-match" type="button">Chọn theo MSSV</button>
+          <p id="class-transfer-paste-result" class="message" role="status"></p>
+        </details>
+        <div class="toolbar">
+          <label>Tìm sinh viên<input id="class-transfer-search" type="search" placeholder="MSSV hoặc họ tên"></label>
+          <label class="admin-transfer-check"><input id="class-transfer-only-selected" type="checkbox"> Chỉ xem đã chọn</label>
+        </div>
+      </div>
+      <p id="class-transfer-summary" aria-live="polite"></p>
+      <label id="class-transfer-review" hidden>Danh sách xem trước<select id="class-transfer-review-list"><option value="moving">Sẽ chuyển</option><option value="remaining">Ở lại lớp nguồn</option></select></label>
+      <div class="table-scroll admin-transfer-table"><table>
+        <thead><tr><th id="class-transfer-choice-heading">Chọn</th><th scope="col">MSSV</th><th scope="col">Họ tên</th><th scope="col">Tài khoản</th></tr></thead>
+        <tbody id="class-transfer-rows"></tbody>
+      </table></div>
+      <div class="pagination"><button type="button" id="class-transfer-prev">Trước</button><span id="class-transfer-page"></span><button type="button" id="class-transfer-next">Sau</button></div>
+    </div>
+    <div class="actions admin-transfer-actions">
+      <button type="button" id="class-transfer-reload">Tải lại danh sách</button>
+      <button type="button" id="class-transfer-back" hidden>Quay lại chọn</button>
+      <button type="button" data-close-admin="class-transfer-dialog">Đóng</button>
+      <button type="button" id="class-transfer-preview" class="primary" disabled>Xem trước</button>
+      <button type="button" id="class-transfer-confirm" class="primary" hidden>Xác nhận chuyển lớp</button>
+    </div>
+  </dialog>
+
+  <dialog id="create-dialog" aria-labelledby="create-dialog-title">
+    <header class="admin-dialog-heading">
+      <h2 id="create-dialog-title">Tạo tài khoản người dùng</h2>
+      <button type="button" data-close-admin="create-dialog" aria-label="Đóng tạo tài khoản">×</button>
+    </header>
+    <form id="create-form">
+      <label>Vai trò<select name="role" id="create-role"><option value="STUDENT">Sinh viên</option><option value="LECTURER">Giảng viên</option></select></label>
+      <label>Họ tên<input name="fullName" maxlength="120" autocomplete="off" required placeholder="Ví dụ: Nguyễn Văn An"></label>
+      <label>Email<input name="email" type="email" maxlength="254" autocomplete="off" required placeholder="Ví dụ: nvan@tvu.edu.vn hoặc mssv@st.tvu.edu.vn"></label>
+      <label id="student-code-label">MSSV<input name="studentCode" id="create-code" maxlength="30" inputmode="numeric" pattern="[0-9]+" required placeholder="Ví dụ: 110123001"></label>
+      <label id="student-class-label">Lớp sinh viên<select name="studentClassId" id="create-class" required></select></label>
+      <label>Mật khẩu ban đầu<input name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="Ít nhất 8 ký tự"></label>
+      <p class="muted">Mật khẩu từ 8 ký tự. Người dùng được nhắc đổi khi đăng nhập lần đầu.</p>
+      <div class="actions dialog-actions">
+        <button type="button" data-close-admin="create-dialog">Hủy</button>
+        <button class="primary" id="create-save">Tạo tài khoản</button>
+      </div>
+    </form>
+    <p id="create-dialog-message" class="message" role="status"></p>
+  </dialog>
+
+  <dialog id="subject-dialog" aria-labelledby="subject-dialog-title">
+    <header class="admin-dialog-heading"><h2 id="subject-dialog-title">Thêm môn học</h2><button type="button" data-close-admin="subject-dialog" aria-label="Đóng môn học">×</button></header>
+    <form id="subject-form"><div class="admin-form-pair"><label>Mã môn<input id="subject-code" maxlength="6" placeholder="Mã do trường cung cấp" required></label><label>Số tín chỉ<input id="subject-credits" type="number" min="0" max="100" step="0.01" placeholder="Không bắt buộc"></label></div><label>Tên môn<input id="subject-name" maxlength="150" required></label>
+      <div><span class="admin-field-label">Ngành sử dụng</span><input id="subject-major-search" type="search" aria-label="Tìm ngành sử dụng" placeholder="Tìm tên hoặc mã ngành"><div id="subject-major-options" class="admin-major-options"></div><p id="subject-major-count" class="muted"></p></div>
+      <p id="subject-form-message" class="message" role="status"></p><div class="actions"><button type="button" data-close-admin="subject-dialog">Hủy</button><button class="primary" id="subject-save">Lưu môn học</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="major-dialog" aria-labelledby="major-dialog-title"><header class="admin-dialog-heading"><h2 id="major-dialog-title">Thêm ngành</h2><button type="button" data-close-admin="major-dialog" aria-label="Đóng thêm ngành">×</button></header><form id="major-form"><label>Mã ngành<input name="code" maxlength="30" placeholder="Ví dụ: quan-tri-kinh-doanh" required></label><label>Tên ngành<input name="name" maxlength="120" required></label><p id="major-form-message" class="message" role="status"></p><div class="actions"><button type="button" data-close-admin="major-dialog">Hủy</button><button class="primary" id="major-save">Thêm ngành</button></div></form></dialog>
+
+  <dialog id="subject-action-dialog" aria-labelledby="subject-action-title"><h2 id="subject-action-title"></h2><p id="subject-action-name"></p><p class="muted">Không thay đổi học phần đã tạo hoặc lịch sử điểm danh.</p><form id="subject-action-form"><p id="subject-action-message" class="message" role="status"></p><div class="actions"><button type="button" data-close-admin="subject-action-dialog">Hủy</button><button class="primary" id="subject-action-confirm">Xác nhận</button></div></form></dialog>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <header class="admin-dialog-heading">
+      <h2 id="edit-title">Chỉnh sửa tài khoản</h2>
+      <button type="button" id="edit-dialog-close" data-close-admin="edit-dialog" aria-label="Đóng">×</button>
+    </header>
+    <p id="edit-description" class="muted"></p>
+    <form id="edit-form">
+      <label>Họ tên<input name="fullName" maxlength="120" required></label>
+      <label>Email<input name="email" type="email" maxlength="254" required></label>
+      <p class="muted">Người dùng cần đăng nhập lại sau khi lưu.</p>
+      <div class="actions">
+        <button id="edit-save" class="primary">Lưu thay đổi</button>
+        <button id="edit-cancel" type="button">Hủy</button>
+      </div>
+    </form>
+    <p id="edit-message" class="message" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog id="account-action-dialog" aria-labelledby="account-action-title">
+    <header class="admin-dialog-heading">
+      <h2 id="account-action-title"></h2>
+      <button type="button" data-close-admin="account-action-dialog" aria-label="Đóng">×</button>
+    </header>
+    <p id="account-action-user" class="account-action-user-badge"></p>
+    <p id="account-action-description" class="muted"></p>
+
+    <form id="account-action-form">
+      <div id="reset-password-fields" class="stack" hidden>
+        <label>
+          Mật khẩu mới
+          <input
+            name="newPassword"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            placeholder="Tối thiểu 8 ký tự"
+            disabled
+          >
+        </label>
+        <label>
+          Nhập lại mật khẩu mới
+          <input
+            name="confirmPassword"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            placeholder="Khớp với mật khẩu trên"
+            disabled
+          >
+        </label>
+      </div>
+
+      <label id="delete-student-fields" hidden>
+        Nhập <strong>XÓA</strong> để xác nhận hành động này:
+        <input name="confirmationText" autocomplete="off" placeholder="XÓA" disabled>
+      </label>
+
+      <div class="actions">
+        <button id="account-action-confirm" class="primary">Xác nhận</button>
+        <button id="account-action-cancel" type="button">Hủy</button>
+      </div>
+    </form>
+
+    <p id="account-action-message" class="message" role="status" aria-live="polite"></p>
+  </dialog>
+
+</main>
+</body>
+</html>

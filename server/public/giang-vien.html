@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#002855">
+  <title>Giảng viên · Điểm danh QR</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link id="giao-dien-gon" rel="stylesheet" href="/assets/giao-dien-gon.css">
+  <link rel="stylesheet" href="/assets/giang-vien.css">
+  <script src="/assets/giao-dien.js"></script>
+  <script src="/assets/auth-ui.js" defer></script>
+  <script src="/assets/nhan-dien-hoc-phan.js" defer></script>
+  <script src="/assets/form-lop-hoc-phan.js" defer></script>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/assets/nhap-hoc-phan-excel.js" defer></script>
+  <script src="/assets/giang-vien.js" defer></script>
+</head>
+<body class="teacher-page">
+  <header id="qa-account-bar" class="qa-account-bar"></header>
+  <nav id="teacher-nav" class="teacher-nav" aria-label="Điều hướng giảng viên" hidden>
+    <a id="home-link" href="#/">Lớp học phần</a>
+    <span id="today-label"></span>
+  </nav>
+  <main class="teacher-shell">
+    <p id="qa-auth-status" class="message" role="status"></p>
+    <div id="teacher-app" hidden>
+      <p id="teacher-message" class="message notice" role="status" aria-live="polite"></p>
+
+      <section id="home-view" aria-labelledby="teacher-home-title" hidden>
+        <header class="view-heading">
+          <h1 id="teacher-home-title">Lớp học phần của tôi</h1>
+          <div class="actions">
+            <button id="new-course" type="button" class="primary" data-write>Tạo lớp học phần</button>
+          </div>
+        </header>
+        <section class="card course-directory">
+          <div class="toolbar course-filters">
+            <label>Tìm lớp học phần<input id="course-search" type="search" placeholder="Tên môn, mã lớp hoặc nhóm"></label>
+            <label>Lớp sinh viên<select id="course-class-filter"><option value="">Tất cả lớp</option></select></label>
+            <label>Học kỳ<select id="semester-filter"><option value="">Tất cả học kỳ</option></select></label>
+          </div>
+          <div class="course-directory-summary">
+            <p id="course-count" class="muted"></p>
+            <button id="courses-reload" type="button">Tải lại danh sách</button>
+          </div>
+          <div id="course-rows" class="course-grid"></div>
+        </section>
+      </section>
+
+      <section id="course-view" aria-labelledby="course-title" hidden>
+        <header class="view-heading">
+          <div>
+            <h1 id="course-title"></h1>
+            <p id="course-classes" class="course-class-context"></p>
+            <p id="course-subtitle" class="muted"></p>
+          </div>
+          <button id="course-reload" type="button">Tải lại lớp</button>
+        </header>
+        <nav class="teacher-tabs" aria-label="Nội dung lớp học phần">
+          <a id="sessions-tab" href="#/">Buổi điểm danh</a>
+          <a id="students-tab" href="#/">Sinh viên</a>
+        </nav>
+        <section id="students-panel" class="card" aria-labelledby="students-title" hidden>
+          <div class="section-heading">
+            <div><h2 id="students-title">Sinh viên trong lớp học phần</h2><p id="student-count" class="muted"></p></div>
+            <div class="actions enrollment-actions">
+              <button id="import-course-excel" class="primary" type="button" data-write>Nhập Excel</button>
+              <button id="add-individual" type="button" data-write>Thêm từng sinh viên</button>
+              <details class="teacher-more">
+                <summary>Thêm theo lớp</summary>
+                <div class="teacher-more-content"><button id="import-class" type="button" data-write>Thêm sinh viên từ lớp</button></div>
+              </details>
+            </div>
+          </div>
+          <label class="search-box">Tìm sinh viên<input id="student-search" type="search" placeholder="MSSV, họ tên hoặc mã lớp"></label>
+          <div class="table-scroll teacher-table" tabindex="0" role="region" aria-label="Sinh viên trong lớp học phần">
+            <table><thead><tr><th scope="col">MSSV</th><th scope="col">Họ tên</th><th scope="col">Lớp sinh viên</th><th scope="col">Email</th></tr></thead><tbody id="student-rows"></tbody></table>
+          </div>
+        </section>
+        <section id="sessions-panel" hidden>
+          <section class="session-launch" aria-labelledby="session-launch-title">
+            <div>
+              <h2 id="session-launch-title">Điểm danh tại lớp</h2>
+              <p id="session-launch-note">Đang kiểm tra buổi điểm danh của lớp…</p>
+            </div>
+            <button id="new-session" class="primary" type="button" data-write disabled>Mở buổi điểm danh</button>
+            <div id="open-session-notice" class="open-session-notice" hidden></div>
+          </section>
+          <section class="card" aria-labelledby="sessions-title">
+            <div class="section-heading"><h2 id="sessions-title">Lịch sử điểm danh</h2><p id="session-count" class="muted"></p></div>
+            <div class="toolbar session-filters">
+              <label>Tìm buổi điểm danh<input id="session-search" type="search" placeholder="Tên buổi hoặc ngày mở"></label>
+              <label>Trạng thái
+                <select id="session-filter">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="OPEN">Đang mở</option>
+                  <option value="CLOSED">Đã đóng</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-scroll teacher-table session-table" tabindex="0" role="region" aria-label="Lịch sử các buổi điểm danh">
+              <table><thead><tr><th scope="col">Buổi điểm danh</th><th scope="col" class="session-date-column">Ngày giờ mở</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead><tbody id="session-rows"></tbody></table>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section id="attendance-view" aria-labelledby="attendance-title" hidden>
+        <header class="view-heading attendance-heading">
+          <div>
+            <a id="back-to-sessions" class="button attendance-back-button" href="#/"><span aria-hidden="true">←</span> Về danh sách buổi</a>
+            <p id="attendance-course" class="attendance-course"></p>
+            <h1 id="attendance-title"></h1>
+            <p id="attendance-classes" class="course-class-context"></p>
+            <p id="attendance-date" class="muted"></p>
+            <p id="roster-history-note" class="muted small" hidden></p>
+          </div>
+          <span id="session-badge" class="status-badge"></span>
+        </header>
+        <div class="summary-grid" aria-label="Tổng quan điểm danh của buổi">
+          <div class="stat"><span>Tổng sinh viên</span><strong id="total-students">—</strong></div>
+          <div class="stat present"><span>Có mặt</span><strong id="present-students">—</strong></div>
+          <div class="stat missing"><span id="missing-label">Chưa điểm danh</span><strong id="missing-students">—</strong></div>
+        </div>
+        <div class="attendance-layout">
+          <section id="qr-card" class="card qr-card" aria-labelledby="qr-title">
+            <h2 id="qr-title">Mã QR của buổi</h2>
+            <div class="actions qr-actions">
+              <button id="present-qr" class="primary" type="button">Trình chiếu QR</button>
+              <button id="toggle-qr" type="button" aria-describedby="qr-toggle-help">Ẩn QR</button>
+            </div>
+            <button id="jump-to-roster" type="button">Xem danh sách điểm danh</button>
+            <p id="qr-toggle-help" class="muted small">Chỉ ẩn QR trên thiết bị này.</p>
+            <div id="qr-surface" class="qr-surface">
+              <img id="attendance-qr" alt="Mã QR điểm danh đang có hiệu lực" hidden>
+              <p id="qr-placeholder">Đang chuẩn bị mã QR…</p>
+            </div>
+            <p id="qr-countdown" class="qr-countdown"></p>
+            <details class="test-payload">
+              <summary>Thử bằng dữ liệu QR</summary>
+              <p class="muted small">Dán dữ liệu vào mục thử QR trên trang Sinh viên.</p>
+              <textarea id="qr-payload" aria-label="Dữ liệu QR hiện tại" rows="3" readonly></textarea>
+              <button id="copy-payload" type="button" disabled>Sao chép dữ liệu QR</button>
+            </details>
+          </section>
+
+          <section id="attendance-roster" class="card roster-card" tabindex="-1" aria-labelledby="roster-title">
+            <div class="section-heading roster-heading">
+              <div><h2 id="roster-title">Danh sách điểm danh</h2><p id="export-context" class="muted"></p></div>
+              <div class="actions">
+                <button id="import-attendance-excel" type="button" data-write hidden>Thêm sinh viên từ Excel</button>
+                <button id="export-excel" type="button" aria-describedby="export-context">Xuất Excel</button>
+              </div>
+            </div>
+            <div class="roster-connection">
+              <div>
+                <p id="connection-status" class="connection-status" role="status"></p>
+                <p id="roster-updated" class="muted small"></p>
+              </div>
+              <div class="actions">
+                <button id="reconnect" type="button" hidden>Kết nối lại</button>
+                <button id="roster-reload" type="button">Tải lại danh sách</button>
+              </div>
+            </div>
+            <p id="closed-note" class="muted" hidden>Bạn vẫn có thể bổ sung có mặt và xuất Excel.</p>
+            <div class="toolbar roster-filters">
+              <label>Tìm trong danh sách<input id="roster-search" type="search" placeholder="MSSV, họ tên hoặc lớp"></label>
+              <label>Trạng thái
+                <select id="roster-filter">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="PRESENT">Có mặt</option>
+                  <option value="MISSING">Chưa điểm danh</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-summary"><p id="roster-count" class="muted"></p><p class="table-hint">Vuốt ngang để xem thêm.</p></div>
+            <div class="table-scroll teacher-table roster-table" tabindex="0" role="region" aria-label="Kết quả điểm danh">
+              <table>
+                <thead><tr><th class="roster-code-column" scope="col">MSSV</th><th class="roster-identity-column" scope="col"><span class="roster-name-label">Họ tên</span><span class="roster-mobile-label">Sinh viên</span></th><th class="roster-class-column" scope="col">Lớp</th><th class="roster-status-column" scope="col">Trạng thái</th><th scope="col">Thời điểm</th><th scope="col">Hình thức</th><th class="roster-note-column" scope="col">Lý do</th><th scope="col">Thao tác</th></tr></thead>
+                <tbody id="roster-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="finish-session" class="card finish-session" aria-labelledby="finish-title">
+            <h2 id="finish-title">Kết thúc cho cả lớp</h2>
+            <button id="close-session" type="button" class="danger-button" data-write>Kết thúc điểm danh</button>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="course-dialog" class="course-form-modal" aria-labelledby="course-dialog-title">
+    <header class="course-form-heading"><h2 id="course-dialog-title">Tạo học phần</h2><button type="button" data-close="course-dialog" aria-label="Đóng form tạo học phần">×</button></header>
+    <form id="course-form" novalidate>
+      <div id="course-scroll" class="course-form-scroll"><fieldset id="course-fields" data-mutable>
+        <div class="major-picker">
+          <span id="course-major-label" class="picker-label">Ngành</span>
+          <details id="course-major-menu" class="class-select-menu">
+            <summary aria-labelledby="course-major-label course-major-name"><span id="course-major-name">Công nghệ thông tin</span><span aria-hidden="true">⌄</span></summary>
+            <div class="class-select-body">
+              <label for="course-major-search" class="search-label">Tìm ngành</label>
+              <input id="course-major-search" type="search" placeholder="Tên hoặc mã ngành, ví dụ: CNTT" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="course-major-options" autocomplete="off">
+              <div id="course-major-options" class="major-options" role="listbox" aria-label="Ngành phù hợp"></div>
+            </div>
+          </details>
+          <select id="course-major" aria-label="Ngành đã chọn" hidden><option value="cntt">Công nghệ thông tin</option><option value="luat">Luật</option><option value="dien">Điện</option><option value="co-khi">Cơ khí</option><option value="all">Tất cả ngành</option></select>
+        </div>
+        <div id="subject-picker" class="subject-picker">
+          <div class="subject-label-row"><label for="subject-search">Môn học</label><button id="toggle-subject-filters" class="text-button" type="button" aria-expanded="false" aria-controls="curriculum-filters">Lọc môn</button></div>
+          <input id="subject-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="subject-results" aria-describedby="subject-info" autocomplete="off" placeholder="Tìm tên hoặc mã môn…">
+          <div id="subject-results" class="subject-results" role="listbox" aria-label="Môn học phù hợp" hidden></div>
+        </div>
+        <p id="subject-info" class="muted" aria-live="polite" hidden></p>
+        <div id="custom-subject-fields" class="form-pair" hidden><label>Tên môn chưa có trong danh mục<input id="custom-subject-name" maxlength="150"></label><label>Mã môn (nếu có)<input id="custom-subject-code" maxlength="6" placeholder="000002 hoặc 191.00"></label></div>
+        <div id="curriculum-filters" class="subject-filters" hidden>
+          <div class="form-pair">
+            <label>Năm đào tạo<select id="curriculum-year"><option value="all">Tất cả năm</option><option value="1">Năm 1</option><option value="2">Năm 2</option><option value="3">Năm 3</option><option value="4">Năm 4</option></select></label>
+            <label>Học kỳ trong chương trình<select id="curriculum-term"><option value="all">Tất cả học kỳ</option><option value="1">Học kỳ 1</option><option value="2">Học kỳ 2</option><option value="3">Học kỳ 3</option></select></label>
+          </div>
+        </div>
+        <div class="offering-trio">
+          <label>Năm học<select id="offering-year"></select></label>
+          <label>Học kỳ<select id="offering-term"><option value="">Chọn học kỳ</option><option value="1">Học kỳ 1</option><option value="2">Học kỳ 2</option><option value="he">Học kỳ hè</option></select></label>
+          <label>Nhóm<select id="course-group"></select></label>
+        </div>
+        <label id="custom-year-label" hidden>Năm bắt đầu<input id="custom-year" type="number" min="2000" max="2098" step="1" placeholder="Ví dụ: 2023" aria-label="Năm bắt đầu" aria-describedby="custom-year-preview"><span id="custom-year-preview" class="muted"></span></label>
+        <label id="custom-group-label" hidden>Số nhóm khác<input id="custom-group" type="number" min="1" max="999" step="1"></label>
+        <section class="course-class-section">
+          <h3 id="course-students-label">Sinh viên</h3>
+          <div class="enrollment-modes" role="group" aria-labelledby="course-students-label"><label><input id="course-enrollment-now" name="course-enrollment-mode" type="radio" value="now" checked>Chọn theo lớp</label><label><input id="course-enrollment-later" name="course-enrollment-mode" type="radio" value="later">Thêm sau</label></div>
+          <div id="create-class-picker">
+            <details id="create-class-menu" class="class-select-menu"><summary><span id="create-class-count">Chọn lớp sinh viên</span><span aria-hidden="true">⌄</span></summary><div class="class-select-body"><label id="create-class-search-label">Tìm lớp<input id="create-class-search" type="search" placeholder="Mã hoặc tên lớp" autocomplete="off"></label><div id="create-class-options" class="create-class-options"></div></div></details>
+            <div id="create-class-selected" class="selected-class-tags" aria-label="Các lớp đã chọn"></div>
+            <p class="class-selection-hint">Thêm toàn bộ sinh viên đang hoạt động của lớp đã chọn.</p>
+          </div>
+        </section>
+        <details id="course-schedule-details" class="course-extra"><summary>Thêm lịch học</summary>
+          <div id="course-schedule-rows" class="schedule-list"></div>
+          <button id="add-course-schedule" type="button">+ Thêm lịch học</button>
+        </details>
+                <div
+          id="course-duplicate-warning"
+          class="duplicate-warning"
+          hidden
+        >
+          <p>
+            Học phần này đã có. Chọn nhóm hoặc học kỳ khác nếu cần.
+          </p>
+
+          <div id="course-duplicate-links"></div>
+        </div>
+      </fieldset></div>
+      <p id="course-form-message" class="message" role="status" aria-live="polite"></p>
+      <div class="actions course-form-actions">
+        <button type="button" data-close="course-dialog">Hủy</button>
+        <button id="course-create-submit" class="primary" data-write>Tạo học phần</button>
+        <button id="course-retry-import" class="primary" type="button" hidden>Thử lại thêm sinh viên</button>
+        <button id="course-open-created" type="button" hidden>Vào học phần đã tạo</button>
+        <button id="course-check-created" type="button" hidden>Kiểm tra danh sách học phần</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-dialog-title"><h2 id="import-dialog-title">Thêm sinh viên từ lớp</h2><p id="import-course-label" class="muted"></p><form id="import-form"><fieldset data-mutable><label>Lớp sinh viên<select id="source-class" required><option value="">Chọn lớp sinh viên</option></select></label><label id="include-open-session-label" class="check-option" hidden><input id="include-open-session" type="checkbox"><span id="include-open-session-text"></span></label></fieldset><p id="source-summary" class="muted"></p><div class="table-scroll source-table"><table><thead><tr><th>MSSV</th><th>Họ tên</th><th>Áp dụng điểm danh</th></tr></thead><tbody id="source-rows"></tbody></table></div><p id="history-note" class="muted" hidden>Mặc định sinh viên mới tham gia từ buổi sau. Chỉ chọn thêm vào buổi đang mở nếu sinh viên cần điểm danh ngay. Không thêm vào các buổi đã đóng.</p><p class="muted">Chỉ thêm tài khoản đang hoạt động, không tạo ghi danh trùng. Có thể chọn lại lớp để bổ sung người chưa có trong buổi đang mở.</p><p id="import-message" class="message" role="status"></p><div class="actions"><button id="import-submit" class="primary" data-write disabled>Thêm sinh viên của lớp này</button><button type="button" data-close="import-dialog">Hủy</button></div></form></dialog>
+  <dialog id="course-excel-dialog" aria-labelledby="course-excel-title">
+    <h2 id="course-excel-title">Nhập sinh viên từ Excel</h2>
+    <p id="course-excel-context" class="muted"></p>
+    <p class="muted">Dùng file danh sách từ TTSV hoặc file có cột MSSV, Họ tên và Mã lớp. Khi xác nhận, hệ thống dùng tài khoản có sẵn và tạo lớp hoặc tài khoản còn thiếu.</p>
+    <label>File Excel <input id="course-excel-file" type="file" accept=".xlsx"></label>
+    <div class="actions"><button id="course-excel-preview" type="button" disabled>Xem trước</button></div>
+    <p id="course-excel-message" class="message" role="status" aria-live="polite"></p>
+    <div id="course-excel-results" hidden>
+      <p id="course-excel-summary" class="muted"></p>
+      <div class="table-scroll source-table">
+        <table>
+          <thead><tr><th>Dòng</th><th>MSSV</th><th>Họ tên trong file</th><th>Mã lớp</th><th>Kết quả kiểm tra</th></tr></thead>
+          <tbody id="course-excel-rows"></tbody>
+        </table>
+      </div>
+      <p class="muted">Nếu thêm vào buổi đang mở, sinh viên có thể quét ngay trong buổi đó. Bạn có thể bỏ chọn để áp dụng từ buổi sau.</p>
+      <label id="course-excel-open-option" class="check-option" hidden>
+        <input id="course-excel-include-open" type="checkbox">
+        <span id="course-excel-open-label"></span>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="course-excel-confirm" type="button" class="primary" disabled>Xác nhận ghi danh</button>
+      <button id="course-excel-cancel" type="button">Đóng</button>
+    </div>
+  </dialog>
+  <dialog id="individual-dialog" aria-labelledby="individual-title">
+    <h2 id="individual-title">Thêm từng sinh viên</h2>
+    <p id="individual-course-label" class="muted"></p>
+    <p class="muted ui-guide">Tìm tài khoản đã có trong hệ thống. Sinh viên học ghép vẫn giữ lớp sinh viên gốc.</p>
+    <form id="individual-form">
+      <div class="individual-scroll"><fieldset data-mutable>
+        <div class="individual-search"><label for="individual-query">MSSV hoặc họ tên<input id="individual-query" type="search" maxlength="120" placeholder="Ví dụ: 110123104 hoặc Thanh Huy" autocomplete="off"></label><button id="individual-search-button" type="button">Tìm sinh viên</button></div>
+        <label id="individual-include-label" class="check-option" hidden><input id="individual-include" type="checkbox"><span id="individual-include-text"></span></label>
+        <p class="muted">Mặc định tham gia từ buổi sau. Chọn thêm vào buổi đang mở nếu cần điểm danh ngay; các buổi đã đóng giữ nguyên.</p>
+        <p id="individual-search-summary" class="muted" role="status" aria-live="polite"></p>
+        <div class="table-scroll source-table"><table><thead><tr><th>Chọn</th><th>MSSV</th><th>Họ tên</th><th>Lớp sinh viên</th><th>Trạng thái</th></tr></thead><tbody id="individual-rows"></tbody></table></div>
+        <h3 id="individual-selected-count">Đã chọn: 0 / 50</h3>
+        <div id="individual-selected" class="individual-selected"></div>
+      </fieldset></div>
+      <p id="individual-message" class="message" role="status" aria-live="polite"></p>
+      <div class="actions"><button id="individual-submit" class="primary" data-write disabled>Thêm sinh viên đã chọn</button><button type="button" data-close="individual-dialog">Hủy</button></div>
+    </form>
+  </dialog>
+  <dialog id="session-dialog" aria-labelledby="session-dialog-title"><h2 id="session-dialog-title">Mở buổi điểm danh</h2><p id="session-context" class="dialog-context"></p><p id="session-day" class="muted"></p><form id="session-form"><fieldset data-mutable><label>Tên buổi<input name="title" maxlength="150" required></label></fieldset><p id="session-form-message" class="message" role="status"></p><div class="actions"><button class="primary" data-write>Mở điểm danh</button><button type="button" data-close="session-dialog">Hủy</button></div></form></dialog>
+  <dialog
+  id="delete-course-dialog"
+  aria-labelledby="delete-course-title"
+>
+  <h2 id="delete-course-title">Xóa vĩnh viễn học phần?</h2>
+
+  <p id="delete-course-context" class="dialog-context"></p>
+
+  <p
+    id="delete-course-preview"
+    class="dialog-context"
+    aria-live="polite"
+  ></p>
+
+  <p>
+    Học phần, ghi danh, các buổi và kết quả điểm danh
+    thuộc học phần này sẽ bị xóa vĩnh viễn.
+    Không thể khôi phục bằng chức năng trên web.
+  </p>
+
+  <p class="muted">
+    Tài khoản sinh viên, giảng viên và lớp sinh viên gốc
+    vẫn được giữ nguyên.
+  </p>
+
+  <form id="delete-course-form">
+    <fieldset data-mutable>
+      <label for="delete-course-confirm">
+        Nhập đúng chữ XÓA để xác nhận
+        <input
+          id="delete-course-confirm"
+          type="text"
+          placeholder="XÓA"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="20"
+          required
+        >
+      </label>
+    </fieldset>
+
+    <p
+      id="delete-course-message"
+      class="message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <div class="actions">
+      <button
+        id="delete-course-submit"
+        type="submit"
+        class="danger-button"
+        data-write
+        disabled
+      >
+        Xóa vĩnh viễn
+      </button>
+
+      <button
+        type="button"
+        data-close="delete-course-dialog"
+      >
+        Hủy
+      </button>
+    </div>
+  </form>
+</dialog>
+  <dialog id="manual-dialog" aria-labelledby="manual-title"><h2 id="manual-title">Bổ sung có mặt</h2><p id="manual-student" class="dialog-context"></p><form id="manual-form"><fieldset data-mutable><label>Lý do bổ sung<textarea name="note" rows="3" maxlength="300" placeholder="Ví dụ: điện thoại hết pin" required></textarea></label></fieldset><p class="muted">Lý do từ 1 đến 300 ký tự. Sinh viên đã có mặt sẽ được giữ nguyên kết quả trước đó.</p><p id="manual-message" class="message" role="status"></p><div class="actions"><button class="primary" data-write>Ghi nhận có mặt</button><button type="button" data-close="manual-dialog">Hủy</button></div></form></dialog>
+  <dialog id="close-dialog" aria-labelledby="close-title"><h2 id="close-title">Kết thúc điểm danh?</h2><p id="close-context" class="dialog-context"></p><p>Sinh viên sẽ không thể quét QR cho buổi này nữa. Người chưa điểm danh sẽ hiển thị Vắng.</p><form id="close-form"><p id="close-message" class="message" role="status"></p><div class="actions"><button class="danger-button" data-write>Kết thúc buổi</button><button type="button" data-close="close-dialog" autofocus>Tiếp tục điểm danh</button></div></form></dialog>
+  <dialog id="presentation-dialog" class="presentation" aria-labelledby="presentation-title">
+    <div id="presentation-stage" class="presentation-stage">
+      <header class="presentation-header">
+        <div>
+          <h2 id="presentation-title"></h2>
+          <p id="presentation-subtitle"></p>
+        </div>
+        <button type="button" id="presentation-exit" data-close="presentation-dialog">Thoát trình chiếu</button>
+      </header>
+      <p id="presentation-connection" class="connection-status" role="status"></p>
+      <div class="presentation-image">
+        <img id="presentation-qr" alt="QR điểm danh trình chiếu" hidden>
+        <p id="presentation-placeholder">Đang chờ QR mới…</p>
+      </div>
+      <p id="presentation-countdown" class="qr-countdown"></p>
+      <div class="actions presentation-actions">
+        <button id="presentation-toggle-qr" type="button">Ẩn QR</button>
+        <button id="presentation-reconnect" type="button" hidden>Kết nối lại</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

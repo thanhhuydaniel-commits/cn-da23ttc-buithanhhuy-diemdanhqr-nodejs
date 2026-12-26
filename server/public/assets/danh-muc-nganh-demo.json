@@ -1,0 +1,21 @@
+{
+  "description": "Danh mục minh họa mở rộng đa ngành, không phải chương trình đào tạo hay mã môn chính thức TVU. Mã 900xxx được dành cho bản demo này.",
+  "majors": [
+    {"id": "cntt", "name": "Công nghệ thông tin"},
+    {"id": "luat", "name": "Luật", "demo": true},
+    {"id": "dien", "name": "Điện", "demo": true},
+    {"id": "co-khi", "name": "Cơ khí", "demo": true}
+  ],
+  "sharedSubjectCodes": ["450015", "410291"],
+  "subjects": [
+    {"code": "900101", "name": "Luật dân sự", "majorIds": ["luat"], "demo": true},
+    {"code": "900102", "name": "Luật hình sự", "majorIds": ["luat"], "demo": true},
+    {"code": "900103", "name": "Luật hành chính", "majorIds": ["luat"], "demo": true},
+    {"code": "900201", "name": "Mạch điện", "majorIds": ["dien"], "demo": true},
+    {"code": "900202", "name": "Máy điện", "majorIds": ["dien"], "demo": true},
+    {"code": "900203", "name": "An toàn điện", "majorIds": ["dien"], "demo": true},
+    {"code": "900301", "name": "Vẽ kỹ thuật cơ khí", "majorIds": ["co-khi"], "demo": true},
+    {"code": "900302", "name": "Cơ học kỹ thuật", "majorIds": ["co-khi"], "demo": true},
+    {"code": "900303", "name": "Công nghệ chế tạo máy", "majorIds": ["co-khi"], "demo": true}
+  ]
+}

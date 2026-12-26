@@ -1,7 +1,23 @@
 const bcrypt = require("bcryptjs");
-const User = require("../models/User");
+const NguoiDung = require("../models/NguoiDung");
 const { generateToken } = require("../config/csrf");
-const { destroyLoginSession } = require("../middleware/auth");
+const { authenticateSession, destroyLoginSession, SESSION_REPLACED } = require("../middleware/auth");
+const { docHoacCapCookieThietBi } = require("../services/thietBiDiemDanh");
+
+const sessionOp = (session, method) => new Promise((resolve, reject) => {
+  session[method]((error) => (error ? reject(error) : resolve()));
+});
+
+function accountAtLogin(user) {
+  const version = user.authVersion ?? 0;
+  return {
+    _id: user._id,
+    isActive: true,
+    isDeleted: { $ne: true },
+    passwordHash: user.passwordHash,
+    authVersion: version === 0 ? { $in: [null, 0] } : version,
+  };
+}
 
 async function login(req, res) {
   res.set("Cache-Control", "no-store");
@@ -31,21 +47,21 @@ async function login(req, res) {
     });
   }
 
-  // passwordHash mặc định bị ẩn trong User.js.
+  // passwordHash mặc định bị ẩn trong NguoiDung.js.
   // API đăng nhập cần lấy thêm trường này để kiểm tra mật khẩu.
-  const user = await User.findOne({
+  const nguoiDung = await NguoiDung.findOne({
     email: normalizedEmail,
   }).select("+passwordHash");
 
-  if (!user || !user.isActive) {
-    return res.status(401).json({
-      message: "Email hoặc mật khẩu không đúng.",
-    });
-  }
+  if (!nguoiDung) {
+  return res.status(401).json({
+    message: "Email hoặc mật khẩu không đúng.",
+  });
+}
 
   const passwordMatches = await bcrypt.compare(
     password,
-    user.passwordHash
+    nguoiDung.passwordHash
   );
 
   if (!passwordMatches) {
@@ -54,61 +70,109 @@ async function login(req, res) {
     });
   }
 
-  // Tạo session mới sau khi đăng nhập thành công.
-  await new Promise((resolve, reject) => {
-    req.session.regenerate((error) => {
-      if (error) return reject(error);
-      resolve();
-    });
+  if (!nguoiDung.isActive || nguoiDung.isDeleted === true) {
+  return res.status(403).json({
+    code: "ACCOUNT_LOCKED",
+    message: nguoiDung.classClosureId && !nguoiDung.isDeleted
+      ? "Tài khoản đã ngừng hoạt động khi lớp sinh viên kết thúc. Vui lòng liên hệ quản trị viên."
+      : "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên để được hỗ trợ.",
   });
+}
 
-  // Thời hạn tính từ lúc đăng nhập:
-// giảng viên 60 phút, sinh viên 15 phút.
-const loginDurationMs =
-  user.role === "LECTURER"
-    ? 60 * 60 * 1000
-    : 15 * 60 * 1000;
+  // Tạo session mới sau khi đăng nhập thành công.
+  await sessionOp(req.session, "regenerate");
 
-req.session.userId = user._id.toString();
-req.session.authVersion = user.authVersion ?? 0;
-req.session.authExpiresAt = Date.now() + loginDurationMs;
-req.session.cookie.maxAge = loginDurationMs;
+  // Thời hạn tuyệt đối: ADMIN/giảng viên 60 phút, sinh viên 15 phút.
+  const loginDurationMs = ["ADMIN", "LECTURER"].includes(nguoiDung.role) ? 60 * 60 * 1000 : 15 * 60 * 1000;
+
+  req.session.userId = nguoiDung._id.toString();
+  req.session.authVersion = nguoiDung.authVersion ?? 0;
+  req.session.authExpiresAt = Date.now() + loginDurationMs;
+  req.session.cookie.maxAge = loginDurationMs;
+  req.session.initialPasswordReminderShown = false;
 
   const csrfToken = generateToken(req);
 
   // Lưu session xong mới trả thông báo thành công.
-  await new Promise((resolve, reject) => {
-    req.session.save((error) => {
-      if (error) return reject(error);
-      resolve();
+  await sessionOp(req.session, "save");
+
+  // Chỉ thay thế phiên cũ sau khi đã lưu phiên mới. MongoDB ghi nguyên tử trên tài khoản.
+  const result = await NguoiDung.updateOne(
+    accountAtLogin(nguoiDung),
+    { $set: { activeSessionId: req.sessionID } },
+    { timestamps: false }
+  );
+  if (result.matchedCount !== 1) {
+    await destroyLoginSession(req, res);
+    return res.status(409).json({
+      message: "Tài khoản vừa thay đổi. Vui lòng đăng nhập lại.",
     });
-  });
+  }
+
+  docHoacCapCookieThietBi(req, res);
 
   res.status(200).json({
     message: "Đăng nhập thành công.",
     user: {
-      id: user._id.toString(),
-      fullName: user.fullName,
-      email: user.email,
-      role: user.role,
-      studentCode: user.studentCode || null,
+      id: nguoiDung._id.toString(),
+      fullName: nguoiDung.fullName,
+      email: nguoiDung.email,
+      role: nguoiDung.role,
+      studentCode: nguoiDung.studentCode || null,
+      usesInitialPassword: nguoiDung.usesInitialPassword === true,
     },
     csrfToken,
   });
 }
 
 function getMe(req, res) {
-  const user = req.authUser;
+  const nguoiDung = req.authUser;
 
   res.json({
     user: {
-      id: user._id.toString(),
-      fullName: user.fullName,
-      email: user.email,
-      role: user.role,
-      studentCode: user.studentCode || null,
+      id: nguoiDung._id.toString(),
+      fullName: nguoiDung.fullName,
+      email: nguoiDung.email,
+      role: nguoiDung.role,
+      studentCode: nguoiDung.studentCode || null,
+      usesInitialPassword: nguoiDung.usesInitialPassword === true,
     },
   });
+}
+
+// Ghi nhận trên session trước khi trình duyệt hiện lời nhắc. Không chặn nghiệp vụ.
+// Tuần tự hóa các tab cùng đăng nhập trong tiến trình Node hiện tại.
+const reminderClaims = new Map();
+
+async function claimPasswordReminder(req, res) {
+  const sessionId = req.sessionID;
+  const previous = reminderClaims.get(sessionId) || Promise.resolve();
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  reminderClaims.set(sessionId, pending);
+  await previous;
+
+  try {
+    const reloaded = await new Promise((resolve) => {
+      req.session.reload((error) => resolve(!error));
+    });
+    if (!reloaded) {
+      return res.status(401).json({ message: "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại." });
+    }
+    const auth = await authenticateSession(req, res);
+    if (!auth.user) return res.status(401).json(auth);
+    const show = auth.user.usesInitialPassword === true &&
+      req.session.initialPasswordReminderShown !== true;
+
+    if (show) {
+      req.session.initialPasswordReminderShown = true;
+      await sessionOp(req.session, "save");
+    }
+    res.json({ show });
+  } finally {
+    release();
+    if (reminderClaims.get(sessionId) === pending) reminderClaims.delete(sessionId);
+  }
 }
 
 async function logout(req, res) {
@@ -156,14 +220,15 @@ async function changePassword(req, res) {
     });
   }
 
-  const user = await User.findById(
+  const nguoiDung = await NguoiDung.findById(
     req.authUser._id
   ).select("+passwordHash");
 
   if (
-    !user ||
-    !user.isActive ||
-    (user.authVersion ?? 0) !== (req.session.authVersion ?? 0)
+    !nguoiDung ||
+    !nguoiDung.isActive ||
+    nguoiDung.isDeleted === true ||
+    (nguoiDung.authVersion ?? 0) !== (req.session.authVersion ?? 0)
   ) {
     await destroyLoginSession(req, res);
 
@@ -174,7 +239,7 @@ async function changePassword(req, res) {
 
   const passwordMatches = await bcrypt.compare(
     currentPassword,
-    user.passwordHash
+    nguoiDung.passwordHash
   );
 
   if (!passwordMatches) {
@@ -185,21 +250,22 @@ async function changePassword(req, res) {
 
   const newPasswordHash = await bcrypt.hash(newPassword, 12);
 
-  const result = await User.updateOne(
+  const result = await NguoiDung.updateOne(
     {
-      _id: user._id,
-      isActive: true,
-      passwordHash: user.passwordHash,
+      ...accountAtLogin(nguoiDung),
+      activeSessionId: req.sessionID,
     },
     {
-      $set: { passwordHash: newPasswordHash },
+      $set: { passwordHash: newPasswordHash, usesInitialPassword: false },
       $inc: { authVersion: 1 },
     },
     { runValidators: true }
   );
 
   if (result.matchedCount !== 1) {
-    await destroyLoginSession(req, res);
+    const auth = await authenticateSession(req, res);
+    if (auth === SESSION_REPLACED) return res.status(401).json(auth);
+    if (auth.user) await destroyLoginSession(req, res);
 
     return res.status(409).json({
       message: "Tài khoản vừa thay đổi. Vui lòng đăng nhập lại.",
@@ -218,4 +284,5 @@ module.exports = {
   getMe,
   logout,
   changePassword,
+  claimPasswordReminder,
 };

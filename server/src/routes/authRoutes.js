@@ -6,6 +6,7 @@ const {
   getMe,
   logout,
   changePassword,
+  claimPasswordReminder,
 } = require("../controllers/authController");
 
 const { requireAuth } = require("../middleware/auth");
@@ -37,6 +38,7 @@ const passwordChangeLimiter = rateLimit({
 router.post("/login", loginLimiter, login);
 router.get("/me", requireAuth, getMe);
 router.post("/logout", requireAuth, logout);
+router.post("/password-reminder/claim", requireAuth, claimPasswordReminder);
 
 router.patch(
   "/password",

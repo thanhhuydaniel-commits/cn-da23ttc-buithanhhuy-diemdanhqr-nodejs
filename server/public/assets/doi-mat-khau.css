@@ -1,0 +1,109 @@
+.password-page .qa-role {
+  border: 1px solid #6291bd;
+  border-radius: 100px;
+  background: transparent;
+  color: #dceeff;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.password-page .qa-account-name,
+.password-page .qa-account-actions a {
+  color: #e3eeff;
+}
+
+.password-page .qa-account-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-underline-offset: 3px;
+}
+
+.password-page .qa-account-actions button {
+  min-height: 44px;
+  border-color: #7298bc;
+  background: #153d68;
+  color: #fff;
+}
+
+.password-page .qa-account-actions button:not(:disabled):hover {
+  background: #22517e;
+}
+
+.password-page :is(button, a, input):focus-visible {
+  outline: 3px solid #087bb1;
+  outline-offset: 2px;
+}
+
+.password-page .qa-account-bar :focus-visible {
+  outline-color: var(--sky);
+}
+
+.password-page .password-card {
+  max-width: 460px;
+  margin: 0 auto;
+  gap: 17px;
+}
+
+.password-page .password-rules {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 400;
+}
+
+.password-page .login-field input[aria-invalid="true"] {
+  border-color: #b33d4c;
+}
+
+.password-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.password-page .password-actions #save {
+  margin-top: 0;
+}
+
+.password-page .password-actions .button,
+.password-page #password-retry {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border: 1px solid #c6d4e4;
+  border-radius: 9px;
+  color: var(--ink);
+  font-weight: 650;
+  text-align: center;
+}
+
+.password-page :is(.password-actions .button, #password-retry):hover {
+  background: #edf4fb;
+}
+
+.password-page #password-retry {
+  align-self: flex-start;
+  margin-top: -7px;
+}
+
+@media (max-width: 500px) {
+  .password-page .qa-account-bar {
+    gap: 4px 12px;
+  }
+
+  .password-page .qa-account-actions {
+    gap: 3px 12px;
+  }
+
+  .password-page .qa-account-name {
+    flex-basis: 100%;
+  }
+
+  .password-page .login-shell {
+    align-items: flex-start;
+    padding-block: 20px 26px;
+  }
+}
