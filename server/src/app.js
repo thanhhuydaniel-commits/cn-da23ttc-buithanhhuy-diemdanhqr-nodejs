@@ -20,8 +20,8 @@ const { requireRole } = require("./middleware/requireRole");
 
 const app = express();
 
-// Nhận thông tin request qua tunnel chạy trên máy này.
-app.set("trust proxy", "loopback");
+// Nhận thông tin request qua HTTPS proxy trên Render hoặc tunnel chạy trên máy này.
+app.set("trust proxy", process.env.NODE_ENV === "production" ? 1 : "loopback");
 
 app.use(express.json());
 app.use(sessionMiddleware);

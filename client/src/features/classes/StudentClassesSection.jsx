@@ -78,7 +78,7 @@ export function StudentClassesSection() {
         onDismiss={() => setFeedback({ tone: "info", message: "" })}
       />
 
-      <div className="overflow-hidden rounded-2xl border border-[#dce5ee] bg-white p-4 sm:p-6">
+      <div className="overflow-hidden rounded-xl border border-[#d6e0eb] bg-white p-4 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#dce5ee] pb-4">
           <div className="flex flex-wrap gap-1.5">
             {[
@@ -92,7 +92,7 @@ export function StudentClassesSection() {
                   key={tab.id || "all"}
                   type="button"
                   onClick={() => setPhaseFilter(tab.id)}
-                  className={`min-h-[38px] rounded-[9px] border px-3.5 py-1.5 text-sm font-semibold transition ${
+                  className={`min-h-[40px] whitespace-nowrap rounded-[9px] border px-3.5 py-1.5 text-sm font-semibold transition ${
                     active
                       ? "border-[#bcd8f1] bg-[#e9f2fc] text-[#073f77]"
                       : "border-transparent text-[#4e647b] hover:bg-[#edf4fb] hover:text-[#152a42]"
@@ -111,19 +111,19 @@ export function StudentClassesSection() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tìm mã lớp hoặc tên lớp..."
-              className="min-h-[40px] w-full rounded-[9px] border border-[#c6d4e4] py-1.5 pl-9 pr-3 text-[14px] outline-none focus:border-[#0759a2]"
+              className="min-h-[42px] w-full rounded-[9px] border border-[#c6d4e4] py-2 pl-9 pr-3 text-sm outline-none focus:border-[#0759a2] focus:ring-2 focus:ring-[#0759a2]/20"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto rounded-[10px] border border-[#dce5ee]">
-          <table className="w-full min-w-[670px] text-left text-[14.5px]">
-            <thead className="border-b border-[#dce5ee] bg-[#f0f5fb] text-[14px] font-bold text-[#304e6b]">
+          <table className="w-full min-w-[740px] text-left text-[14px]">
+            <thead className="border-b border-[#dce5ee] bg-[#f0f5fb] text-[13.5px] font-bold text-[#304e6b]">
               <tr>
-                <th className="px-4 py-3">Mã lớp</th>
-                <th className="px-4 py-3">Tên lớp</th>
-                <th className="px-4 py-3">Trạng thái</th>
-                <th className="px-4 py-3 text-right">Thao tác</th>
+                <th className="whitespace-nowrap px-4 py-3">Mã lớp</th>
+                <th className="whitespace-nowrap px-4 py-3">Tên lớp</th>
+                <th className="whitespace-nowrap px-4 py-3">Trạng thái</th>
+                <th className="whitespace-nowrap px-4 py-3 text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#dce5ee]">
@@ -142,9 +142,13 @@ export function StudentClassesSection() {
               ) : (
                 filteredClasses.map((cls) => (
                   <tr key={cls.id} className="hover:bg-[#f7faff]">
-                    <td className="px-4 py-3.5 font-bold tabular-nums text-[#002855]">{cls.code}</td>
-                    <td className="px-4 py-3.5 font-medium text-[#152a42]">{cls.name}</td>
-                    <td className="px-4 py-3.5">
+                    <td className="whitespace-nowrap px-4 py-3.5 font-bold tabular-nums text-[#002855]">
+                      {cls.code}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3.5 font-medium text-[#152a42]">
+                      {cls.name}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3.5">
                       <span
                         className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-semibold ${
                           PHASE_BADGE[cls.phase] || PHASE_BADGE.CLOSED
@@ -154,12 +158,12 @@ export function StudentClassesSection() {
                         {PHASE_LABEL[cls.phase] || cls.phase}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="whitespace-nowrap px-4 py-3.5">
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => setRenameTarget(cls)}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[8px] border border-[#c6d4e4] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[#c6d4e4] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
                         >
                           <Pencil className="h-3.5 w-3.5 text-[#4e647b]" />
                           Đổi tên
@@ -167,7 +171,7 @@ export function StudentClassesSection() {
                         <button
                           type="button"
                           onClick={() => setTransferTarget(cls)}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[8px] border border-[#c6d4e4] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#0759a2] transition hover:border-[#a4c8e8] hover:bg-[#e9f2fc]"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[#c6d4e4] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#0759a2] transition hover:border-[#a4c8e8] hover:bg-[#e9f2fc]"
                         >
                           <ArrowRightLeft className="h-3.5 w-3.5" />
                           Chuyển lớp
@@ -175,7 +179,7 @@ export function StudentClassesSection() {
                         <button
                           type="button"
                           onClick={() => setLifecycleTarget(cls)}
-                          className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-[13px] font-semibold transition ${
+                          className={`inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[8px] border px-3 py-1.5 text-[13px] font-semibold transition ${
                             cls.phase === "ACTIVE"
                               ? "border-[#c6d4e4] bg-white text-[#8a4c13] hover:border-amber-300 hover:bg-[#fff8eb]"
                               : "border-[#c6d4e4] bg-white text-[#126344] hover:border-emerald-300 hover:bg-[#e0f4ea]"
@@ -538,15 +542,19 @@ function TransferClassModal({ cls, classes, onClose, onDone }) {
           />
         ) : null}
 
-        <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-lg border border-slate-300 px-4 py-2 text-sm">
+        <div className="flex justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-[42px] rounded-[9px] border border-[#c6d4e4] bg-white px-4 py-2 text-sm font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
+          >
             Đóng
           </button>
           <button
             type="button"
             disabled={submitting || !targetClassId || selectedIds.length === 0}
             onClick={handlePreview}
-            className="rounded-lg border border-[#0288d1] px-4 py-2 text-sm font-medium text-[#0288d1] hover:bg-sky-50 disabled:opacity-50"
+            className="min-h-[42px] rounded-[9px] border border-[#0288d1] bg-white px-4 py-2 text-sm font-semibold text-[#0288d1] transition hover:bg-[#e9f5fc] disabled:opacity-50"
           >
             Xem trước
           </button>
@@ -554,7 +562,7 @@ function TransferClassModal({ cls, classes, onClose, onDone }) {
             type="button"
             disabled={submitting || !preview}
             onClick={handleConfirm}
-            className="rounded-lg bg-[#0288d1] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0277bd] disabled:opacity-50"
+            className="min-h-[42px] rounded-[9px] bg-[#0288d1] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0277bd] disabled:opacity-50"
           >
             {submitting ? "Đang chuyển..." : "Xác nhận chuyển"}
           </button>
@@ -680,26 +688,30 @@ function LifecycleModal({ cls, onClose, onDone }) {
             ) : null}
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">
-                Nhập đúng mã lớp <code>{info.code}</code> để xác nhận
+              <label className="mb-1.5 block text-sm font-semibold text-[#152a42]">
+                Nhập đúng mã lớp <code className="rounded bg-[#edf2f7] px-1.5 py-0.5 text-[#002855]">{info.code}</code> để xác nhận
               </label>
               <input
                 value={confirmationText}
                 onChange={(e) => setConfirmationText(e.target.value)}
                 placeholder={info.code}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="min-h-[42px] w-full rounded-[9px] border border-[#c6d4e4] bg-white px-3 py-2 text-sm text-[#152a42] outline-none focus:border-[#0759a2] focus:ring-2 focus:ring-[#0759a2]/20"
               />
             </div>
 
-            <div className="flex justify-end gap-2">
-              <button type="button" onClick={onClose} className="rounded-lg border border-slate-300 px-4 py-2 text-sm">
+            <div className="flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={onClose}
+                className="min-h-[42px] rounded-[9px] border border-[#c6d4e4] bg-white px-4 py-2 text-sm font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
+              >
                 Đóng
               </button>
               <button
                 type="button"
                 disabled={submitting || confirmationText !== info.code}
                 onClick={handleAction}
-                className="rounded-lg bg-[#002855] px-4 py-2 text-sm font-semibold text-white hover:bg-[#001b3a] disabled:opacity-50"
+                className="min-h-[42px] rounded-[9px] bg-[#002855] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#001b3a] disabled:opacity-50"
               >
                 {submitting
                   ? "Đang xử lý..."

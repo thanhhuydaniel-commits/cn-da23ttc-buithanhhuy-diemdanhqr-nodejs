@@ -521,35 +521,18 @@ export function AttendanceSessionView({
       </div>
 
       {/* Main Grid: QR Card (when OPEN) + Roster Card */}
-      <div className={`grid items-start gap-5 ${isOpen ? "lg:grid-cols-[360px_minmax(0,1fr)]" : "grid-cols-1"}`}>
+      <div className={`grid items-start gap-5 ${isOpen ? "lg:grid-cols-[330px_minmax(0,1fr)]" : "grid-cols-1"}`}>
         {isOpen ? (
-          <div className="min-w-0 space-y-4">
+          <div className="min-w-0 space-y-4 lg:sticky lg:top-4">
             <section className="overflow-hidden rounded-xl border border-[#d6e0eb] border-t-4 border-t-[#0288d1] bg-white p-4 sm:p-5">
-              <h2 className="text-base font-bold text-[#002855] sm:text-lg">Mã QR điểm danh (5 giây)</h2>
-
-              <div className="my-3 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (wantQr && !socketRef.current?.connected) void connectSocket();
-                    setPresentationOpen(true);
-                  }}
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0288d1] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#0277bd]"
-                >
-                  <Maximize2 className="h-4 w-4" />
-                  <span>Trình chiếu QR</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleQrVisibility}
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#c6d4e4] bg-white px-3 py-2 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb]"
-                >
-                  {wantQr ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  <span>{wantQr ? "Ẩn QR" : "Hiển thị QR"}</span>
-                </button>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-[#002855] sm:text-lg">Mã QR điểm danh</h2>
+                <span className="rounded-md bg-[#eef4fb] px-2 py-0.5 text-xs font-bold tabular-nums text-[#0288d1]">
+                  5 giây
+                </span>
               </div>
 
-              <div className="mx-auto flex aspect-square w-full max-w-[320px] items-center justify-center overflow-hidden rounded-xl border-2 border-[#002855]/15 bg-white p-3.5 shadow-inner">
+              <div className="mt-3.5 mx-auto flex aspect-square w-full max-w-[290px] items-center justify-center overflow-hidden rounded-xl border-2 border-[#002855]/20 bg-white p-3">
                 {qrState && wantQr ? (
                   <img
                     src={qrState.data.imageDataUrl}
@@ -557,27 +540,53 @@ export function AttendanceSessionView({
                     className="h-full w-full object-contain"
                   />
                 ) : (
-                  <p className="text-center text-sm font-medium text-[#4e647b]">{qrPlaceholder}</p>
+                  <p className="px-3 text-center text-sm font-medium text-[#4e647b]">{qrPlaceholder}</p>
                 )}
               </div>
 
-              <div className="mt-3 space-y-1.5">
-                <p className="min-h-[20px] text-center text-xs font-bold tabular-nums text-[#002855]">
+              <div className="mt-3 space-y-2">
+                <p className="min-h-[22px] text-center text-sm font-bold tabular-nums text-[#002855]">
                   {qrState && secondsLeft > 0 ? `Tự đổi mã sau ${secondsLeft} giây` : ""}
                 </p>
-                {qrState && countdownMs > 0 ? (
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#e6eef7]">
-                    <div
-                      className="h-full rounded-full bg-[#0288d1] transition-all duration-200"
-                      style={{ width: `${Math.min(100, Math.max(0, (countdownMs / 5000) * 100))}%` }}
-                    />
-                  </div>
-                ) : null}
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#e6eef7]">
+                  <div
+                    className="h-full rounded-full bg-[#0288d1] transition-all duration-200"
+                    style={{
+                      width: `${
+                        qrState && countdownMs > 0
+                          ? Math.min(100, Math.max(0, (countdownMs / 5000) * 100))
+                          : 0
+                      }%`,
+                    }}
+                  />
+                </div>
               </div>
 
-              <details className="mt-3.5 border-t border-[#dce5ee] pt-2.5">
-                <summary className="cursor-pointer text-xs font-semibold text-[#002855]">
-                  Thử bằng dữ liệu QR
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (wantQr && !socketRef.current?.connected) void connectSocket();
+                    setPresentationOpen(true);
+                  }}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0288d1] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#0277bd]"
+                >
+                  <Maximize2 className="h-4 w-4 shrink-0" />
+                  <span>Trình chiếu QR</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleQrVisibility}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#c6d4e4] bg-white px-3 py-2 text-xs font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
+                >
+                  {wantQr ? <EyeOff className="h-4 w-4 shrink-0" /> : <Eye className="h-4 w-4 shrink-0" />}
+                  <span>{wantQr ? "Ẩn QR" : "Hiện QR"}</span>
+                </button>
+              </div>
+
+              <details className="mt-3.5 border-t border-[#e6eef7] pt-2.5">
+                <summary className="cursor-pointer text-xs font-semibold text-[#4e647b] hover:text-[#002855]">
+                  Dữ liệu QR (dùng để kiểm thử)
                 </summary>
                 <div className="mt-2 space-y-2">
                   <textarea
@@ -585,13 +594,13 @@ export function AttendanceSessionView({
                     readOnly
                     value={qrPayloadJson}
                     aria-label="Dữ liệu QR hiện tại"
-                    className="w-full rounded-[9px] border border-[#c6d4e4] bg-[#f4f7fb] p-2 text-xs text-[#152a42]"
+                    className="w-full rounded-lg border border-[#c6d4e4] bg-[#f4f6f9] p-2 text-xs text-[#152a42]"
                   />
                   <button
                     type="button"
                     disabled={!qrState || countdownMs <= 0}
                     onClick={() => void handleCopyPayload()}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[8px] border border-[#c6d4e4] bg-white px-3 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-50"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#c6d4e4] bg-white px-3 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-50"
                   >
                     <Copy className="h-3.5 w-3.5" />
                     <span>Sao chép dữ liệu QR</span>
@@ -601,15 +610,14 @@ export function AttendanceSessionView({
             </section>
 
             {/* Kết thúc buổi */}
-            <section className="rounded-2xl border border-rose-200 bg-white p-4 sm:p-5">
-              <h2 className="text-sm font-bold text-[#152a42]">Kết thúc cho cả lớp</h2>
+            <section className="rounded-xl border border-rose-200 bg-rose-50/40 p-4">
               <button
                 type="button"
                 onClick={() => {
                   setCloseError("");
                   setCloseModalOpen(true);
                 }}
-                className="mt-3 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[9px] bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-700"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-700"
               >
                 <PowerOff className="h-4 w-4" />
                 <span>Kết thúc điểm danh</span>
@@ -733,24 +741,22 @@ export function AttendanceSessionView({
             Hiển thị {filteredRoster.length} / {roster?.students?.length || 0}
           </p>
 
-          <div className="overflow-x-auto rounded-xl border border-[#dce5ee]">
+          <div className="overflow-x-auto rounded-xl border border-[#d6e0eb]">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#f4f7fb] text-xs font-semibold text-[#4e647b]">
+              <thead className="border-b border-[#dce5ee] bg-[#f4f6f9] text-xs font-bold text-[#304e6b]">
                 <tr>
-                  <th className="px-3.5 py-2.5">MSSV</th>
-                  <th className="px-3.5 py-2.5">Họ tên</th>
-                  <th className="px-3.5 py-2.5">Lớp</th>
-                  <th className="px-3.5 py-2.5">Trạng thái</th>
-                  <th className="px-3.5 py-2.5">Thời điểm</th>
-                  <th className="px-3.5 py-2.5">Hình thức</th>
-                  <th className="px-3.5 py-2.5">Lý do</th>
-                  <th className="px-3.5 py-2.5 text-right">Thao tác</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">MSSV</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Họ tên</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Lớp</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Trạng thái</th>
+                  <th className="whitespace-nowrap px-3.5 py-3">Ghi nhận</th>
+                  <th className="whitespace-nowrap px-3.5 py-3 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#dce5ee]">
+              <tbody className="divide-y divide-[#e6eef7]">
                 {filteredRoster.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-8 text-center text-sm text-[#4e647b]">
+                    <td colSpan={6} className="px-4 py-8 text-center text-sm text-[#4e647b]">
                       {loading
                         ? "Đang tải danh sách…"
                         : roster?.students?.length
@@ -761,29 +767,47 @@ export function AttendanceSessionView({
                 ) : (
                   filteredRoster.map((s) => {
                     const stMeta = STATUS_BADGE_META[s.status] || STATUS_BADGE_META.NOT_RECORDED;
+                    const methodLabel =
+                      s.method === "QR" ? "Quét QR" : s.method === "MANUAL" ? "Thủ công" : "";
                     return (
                       <tr key={s.studentId} className="hover:bg-[#f8fbff]">
-                        <td className="px-3.5 py-2.5 font-semibold tabular-nums">{s.studentCode}</td>
-                        <td className="px-3.5 py-2.5 font-medium text-[#152a42]">{s.fullName}</td>
-                        <td className="px-3.5 py-2.5 text-xs">{s.studentClassCode || "—"}</td>
-                        <td className="px-3.5 py-2.5">
+                        <td className="whitespace-nowrap px-3.5 py-3 font-semibold tabular-nums text-[#002855]">
+                          {s.studentCode}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-3 font-semibold text-[#152a42]">
+                          {s.fullName}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-3 text-xs font-medium text-[#4e647b]">
+                          {s.studentClassCode || "—"}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-3">
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${stMeta.cls}`}
+                            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-0.5 text-xs font-semibold ${stMeta.cls}`}
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
                             {stMeta.label}
                           </span>
                         </td>
-                        <td className="px-3.5 py-2.5 text-xs tabular-nums text-[#4e647b]">
-                          {s.attendedAt ? formatRosterTime(s.attendedAt) : "—"}
+                        <td className="px-3.5 py-3 text-xs text-[#4e647b]">
+                          {s.attendedAt ? (
+                            <div className="space-y-0.5">
+                              <p className="whitespace-nowrap font-medium tabular-nums text-[#152a42]">
+                                {formatRosterTime(s.attendedAt)}
+                                {methodLabel ? ` · ${methodLabel}` : ""}
+                              </p>
+                              {s.note ? (
+                                <p className="max-w-[220px] truncate text-[11.5px] text-[#4e647b]" title={s.note}>
+                                  Lý do: {s.note}
+                                </p>
+                              ) : null}
+                            </div>
+                          ) : (
+                            "—"
+                          )}
                         </td>
-                        <td className="px-3.5 py-2.5 text-xs">
-                          {s.method === "QR" ? "Quét QR" : s.method === "MANUAL" ? "Thủ công" : "—"}
-                        </td>
-                        <td className="px-3.5 py-2.5 text-xs text-[#4e647b]">{s.note || "—"}</td>
-                        <td className="px-3.5 py-2.5 text-right">
+                        <td className="whitespace-nowrap px-3.5 py-3 text-right">
                           {s.status === "PRESENT" ? (
-                            <span className="text-xs font-medium text-[#126344]">Đã có mặt</span>
+                            <span className="text-xs font-semibold text-[#126344]">Đã có mặt</span>
                           ) : !s.isActive ? (
                             <span className="text-xs text-[#4e647b]">Tài khoản khóa</span>
                           ) : (
@@ -794,10 +818,10 @@ export function AttendanceSessionView({
                                 setManualNote("");
                                 setManualError("");
                               }}
-                              className="inline-flex min-h-[34px] items-center gap-1 rounded-[8px] border border-[#c6d4e4] bg-white px-2.5 py-1 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb]"
+                              className="inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap rounded-lg border border-[#c6d4e4] bg-white px-2.5 py-1 text-xs font-semibold text-[#152a42] transition hover:border-[#0288d1] hover:bg-[#edf4fb] hover:text-[#002855]"
                             >
-                              <UserCheck className="h-3.5 w-3.5 text-[#0759a2]" />
-                              <span>Bổ sung có mặt</span>
+                              <UserCheck className="h-3.5 w-3.5 shrink-0 text-[#0288d1]" />
+                              <span>Bổ sung</span>
                             </button>
                           )}
                         </td>
@@ -951,8 +975,8 @@ export function AttendanceSessionView({
             </button>
           </header>
 
-          <div className="my-4 flex flex-1 flex-col items-center justify-center gap-4">
-            <div className="flex h-[min(62vh,440px)] w-[min(62vh,440px)] items-center justify-center rounded-2xl bg-white p-5 shadow-2xl">
+          <div className="my-4 flex flex-1 flex-col items-center justify-center gap-5">
+            <div className="flex h-[min(60vh,460px)] w-[min(60vh,460px)] items-center justify-center rounded-2xl bg-white p-6 shadow-2xl ring-4 ring-white/15">
               {qrState && wantQr ? (
                 <img
                   src={qrState.data.imageDataUrl}
@@ -964,9 +988,23 @@ export function AttendanceSessionView({
               )}
             </div>
 
-            <p className="min-h-[28px] text-lg font-bold tabular-nums text-[#8bdcff] sm:text-2xl">
-              {qrState && secondsLeft > 0 ? `Mã còn hiệu lực khoảng ${secondsLeft} giây` : ""}
-            </p>
+            <div className="w-full max-w-[360px] space-y-2 text-center">
+              <p className="min-h-[28px] text-lg font-bold tabular-nums text-[#8bdcff] sm:text-2xl">
+                {qrState && secondsLeft > 0 ? `Tự đổi mã sau ${secondsLeft} giây` : ""}
+              </p>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+                <div
+                  className="h-full rounded-full bg-[#29b6f6] transition-all duration-200"
+                  style={{
+                    width: `${
+                      qrState && countdownMs > 0
+                        ? Math.min(100, Math.max(0, (countdownMs / 5000) * 100))
+                        : 0
+                    }%`,
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <footer className="flex flex-wrap items-center justify-center gap-3">

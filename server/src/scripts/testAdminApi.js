@@ -244,11 +244,13 @@ async function main() {
     result = await lecturerClient.request(`/api/course-sections/${sectionId}/attendance-sessions/${attendanceSessionId}/export.xlsx`);
     assert.equal(result.status, 200); const workbook = new ExcelJS.Workbook(); await workbook.xlsx.load(result.data);
     const sheet = workbook.worksheets[0];
-    assert.ok(sheet.getCell("A1").value.includes("Môn kiểm thử") && sheet.getCell("A1").value.includes("Nhóm kiểm thử"));
-    assert.equal(sheet.getCell("B8").value, studentCode); assert.equal(sheet.getCell("B8").numFmt, "@");
-    assert.equal(sheet.getCell("D8").value, `T-${tag.toUpperCase()}`);
-    assert.equal(sheet.views.some((view) => view.state === "frozen"), false); assert.equal(sheet.getCell("H7").value, "Lý do");
-    pass("Excel giữ tên môn/lớp học phần, lớp sinh viên, MSSV dạng chữ và không freeze panes");
+    assert.equal(sheet.getCell("A1").value, "Đại học Trà Vinh");
+    assert.equal(sheet.getCell("C7").value, "Môn kiểm thử");
+    assert.equal(sheet.getCell("G8").value, "Nhóm kiểm thử");
+    assert.equal(sheet.getCell("B12").value, studentCode); assert.equal(sheet.getCell("B12").numFmt, "@");
+    assert.equal(sheet.getCell("E12").value, `T-${tag.toUpperCase()}`);
+    assert.equal(sheet.views.some((view) => view.state === "frozen"), false); assert.equal(sheet.getCell("I11").value, "Lý do");
+    pass("Excel theo mẫu TVU giữ tên môn/nhóm tổ, mã lớp, MSSV dạng chữ và không freeze panes");
 
     const newPassword = crypto.randomBytes(16).toString("hex");
     assert.equal((await studentClient.request("/api/auth/password", "PATCH", { currentPassword: password, newPassword, confirmPassword: "wrong" })).status, 400);

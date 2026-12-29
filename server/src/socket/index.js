@@ -38,11 +38,23 @@ function setupSocketIO(httpServer) {
   const port = Number(process.env.PORT || 3000);
   const allowedOrigins = new Set([`http://localhost:${port}`, `http://127.0.0.1:${port}`]);
 
+  const isSameOrigin = (req, origin) => {
+    try {
+      const originHost = new URL(origin).host.toLowerCase();
+      const rawHost = req.headers["x-forwarded-host"] || req.headers.host || "";
+      const requestHost = String(rawHost).split(",")[0].trim().toLowerCase();
+      return Boolean(requestHost) && originHost === requestHost;
+    } catch {
+      return false;
+    }
+  };
+
   const io = new Server(httpServer, {
-    // Cho phép trình duyệt mở từ địa chỉ backend hiện tại. Client không có Origin vẫn phải xác minh session.
+    // Cho phép cùng domain (Render/tunnel/LAN) và localhost. Client vẫn phải xác minh session.
     allowRequest: (req, callback) => {
       const origin = req.headers.origin;
-      callback(null, !origin || allowedOrigins.has(origin));
+      const allowed = !origin || allowedOrigins.has(origin) || isSameOrigin(req, origin);
+      callback(null, allowed);
     },
   });
 

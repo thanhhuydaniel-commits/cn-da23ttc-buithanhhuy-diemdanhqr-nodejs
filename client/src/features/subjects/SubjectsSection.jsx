@@ -134,49 +134,55 @@ export function SubjectsSection() {
         </div>
 
         <div className="overflow-x-auto rounded-[10px] border border-[#dce5ee]">
-          <table className="w-full min-w-[670px] text-left text-[14.5px]">
-            <thead className="border-b border-[#dce5ee] bg-[#f0f5fb] text-[14px] font-bold text-[#304e6b]">
+          <table className="w-full min-w-[740px] text-left text-[14px]">
+            <thead className="border-b border-[#dce5ee] bg-[#f0f5fb] text-[13.5px] font-bold text-[#304e6b]">
               <tr>
-                <th className="px-3.5 py-3">Mã môn</th>
-                <th className="px-3.5 py-3">Tên môn học</th>
-                <th className="px-3.5 py-3">Tín chỉ</th>
-                <th className="px-3.5 py-3">Ngành áp dụng</th>
-                <th className="px-3.5 py-3">Trạng thái</th>
-                <th className="px-3.5 py-3 text-right">Sửa</th>
+                <th className="whitespace-nowrap px-4 py-3">Mã môn</th>
+                <th className="whitespace-nowrap px-4 py-3">Tên môn học</th>
+                <th className="whitespace-nowrap px-4 py-3 text-center">Tín chỉ</th>
+                <th className="whitespace-nowrap px-4 py-3">Ngành áp dụng</th>
+                <th className="whitespace-nowrap px-4 py-3">Trạng thái</th>
+                <th className="whitespace-nowrap px-4 py-3 text-right">Thao tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-[#dce5ee]">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-10 text-center text-[#4e647b]">
                     Đang tải danh mục...
                   </td>
                 </tr>
               ) : filteredSubjects.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-10 text-center text-[#4e647b]">
                     Không có môn học nào khớp điều kiện lọc.
                   </td>
                 </tr>
               ) : (
                 pagedSubjects.map((s) => (
                   <tr key={s.code} className="hover:bg-[#f7faff]">
-                    <td className="px-4 py-3 font-semibold tabular-nums text-[#002855]">{s.code}</td>
-                    <td className="px-4 py-3 font-medium text-[#152a42]">{s.name}</td>
-                    <td className="px-4 py-3 tabular-nums text-[#4e647b]">{s.credits ?? "—"}</td>
+                    <td className="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-[#002855]">
+                      {s.code}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 font-medium text-[#152a42]">
+                      {s.name}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-center tabular-nums text-[#4e647b]">
+                      {s.credits ?? "—"}
+                    </td>
                     <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-wrap gap-1.5">
                         {(s.majorIds || []).map((id) => (
                           <span
                             key={id}
-                            className="rounded bg-[#edf2f7] px-2 py-0.5 text-[13px] font-medium text-[#3a536b]"
+                            className="whitespace-nowrap rounded-md bg-[#edf2f7] px-2 py-0.5 text-[12.5px] font-medium text-[#3a536b]"
                           >
                             {majorMap.get(id) || id}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <span
                         className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-semibold ${
                           s.isActive
@@ -188,13 +194,14 @@ export function SubjectsSection() {
                         {s.isActive ? "Đang mở" : "Ngừng chọn"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="whitespace-nowrap px-4 py-3 text-right">
                       <button
                         type="button"
                         onClick={() => setEditSubject(s)}
-                        className="rounded-[8px] border border-[#c6d4e4] bg-white p-1.5 text-[#4e647b] hover:bg-[#edf4fb] hover:text-[#152a42]"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[#c6d4e4] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
                       >
-                        <Pencil className="h-4 w-4" />
+                        <Pencil className="h-3.5 w-3.5 text-[#4e647b]" />
+                        Sửa
                       </button>
                     </td>
                   </tr>
@@ -213,7 +220,7 @@ export function SubjectsSection() {
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
+              className="min-h-[38px] rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
             >
               Trước
             </button>
@@ -221,7 +228,7 @@ export function SubjectsSection() {
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
+              className="min-h-[38px] rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
             >
               Sau
             </button>

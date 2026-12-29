@@ -30,7 +30,13 @@ async function taoDanhSachDiemDanh(lopHocPhan, session) {
 
   const presentCount = danhSachSinhVien.filter((sv) => sv.status === "PRESENT").length;
   return {
-    courseSection: { id: lopHocPhan._id, name: lopHocPhan.name, subjectName: lopHocPhan.subjectName },
+    courseSection: {
+      id: lopHocPhan._id,
+      name: lopHocPhan.name,
+      subjectName: lopHocPhan.subjectName,
+      subjectCode: lopHocPhan.subjectCode || "",
+      semester: lopHocPhan.semester || "",
+    },
     attendanceSession: {
       id: session._id,
       title: session.title,

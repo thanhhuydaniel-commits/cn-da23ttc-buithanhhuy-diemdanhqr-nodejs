@@ -134,7 +134,10 @@ async function main() {
     const exported = await teacher.request(`${path}/attendance-sessions/${s1}/export.xlsx`);
     assert.equal(exported.status, 200);
     const workbook = new ExcelJS.Workbook(); await workbook.xlsx.load(exported.data);
-    assert.equal(workbook.worksheets[0].getCell("C8").value === frozenName || workbook.worksheets[0].getCell("C9").value === frozenName, true);
+    const sheet = workbook.worksheets[0];
+    const row12Name = `${sheet.getCell("C12").value || ""} ${sheet.getCell("D12").value || ""}`.trim();
+    const row13Name = `${sheet.getCell("C13").value || ""} ${sheet.getCell("D13").value || ""}`.trim();
+    assert.equal(row12Name === frozenName || row13Name === frozenName, true);
     const bodyValues = workbook.worksheets[0].getSheetValues().flat().join(" ");
     assert.ok(bodyValues.includes(frozenClass)); assert.ok(!bodyValues.includes(danhSachNguoiDung[4].studentCode));
     console.log("PASS 6: Excel dùng cùng danh sách buổi, không thêm người tham gia muộn.");

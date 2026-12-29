@@ -401,7 +401,7 @@ export function AccountsSection() {
         onDismiss={() => setFeedback({ tone: "info", message: "" })}
       />
 
-      <div className="rounded-2xl border border-[#dce5ee] bg-white p-4 sm:p-6">
+      <div className="rounded-xl border border-[#d6e0eb] bg-white p-4 sm:p-6">
         <div className="mb-4 flex flex-wrap gap-1.5 border-b border-[#dce5ee] pb-3.5" role="group" aria-label="Lọc theo vai trò">
           {ROLE_TABS.map((tab) => {
             const active = roleFilter === tab.id;
@@ -415,7 +415,7 @@ export function AccountsSection() {
                   if (tab.id === "LECTURER") setClassFilter("");
                   setPage(1);
                 }}
-                className={`min-h-[40px] rounded-[9px] border px-3.5 py-1.5 text-sm font-semibold transition ${
+                className={`min-h-[40px] whitespace-nowrap rounded-[9px] border px-3.5 py-1.5 text-sm font-semibold transition ${
                   active
                     ? "border-[#bcd8f1] bg-[#e9f2fc] text-[#073f77]"
                     : "border-transparent text-[#4e647b] hover:bg-[#edf4fb] hover:text-[#152a42]"
@@ -435,7 +435,7 @@ export function AccountsSection() {
           }}
           className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-12"
         >
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <label htmlFor="acc-search" className="mb-1 block text-sm font-semibold text-[#152a42]">
               Tìm tài khoản
             </label>
@@ -500,12 +500,12 @@ export function AccountsSection() {
             />
           </div>
 
-          <div className="flex items-end gap-2 lg:col-span-2">
+          <div className="flex items-end gap-2 lg:col-span-3">
             <button
               type="submit"
-              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[9px] bg-[#0759a2] px-3 py-2 text-sm font-semibold text-white hover:bg-[#064985]"
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] bg-[#0759a2] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#064985]"
             >
-              <Filter className="h-3.5 w-3.5" />
+              <Filter className="h-3.5 w-3.5 shrink-0" />
               Tìm kiếm
             </button>
             <button
@@ -518,7 +518,7 @@ export function AccountsSection() {
                 setStatusFilter("");
                 setPage(1);
               }}
-              className="min-h-[42px] rounded-[9px] border border-[#c6d4e4] bg-white px-3 py-2 text-sm font-semibold text-[#152a42] hover:bg-[#edf4fb]"
+              className="min-h-[42px] whitespace-nowrap rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-2 text-sm font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
             >
               Bỏ lọc
             </button>
@@ -526,14 +526,14 @@ export function AccountsSection() {
         </form>
 
         <div className="overflow-x-auto rounded-[10px] border border-[#dce5ee]">
-          <table className="w-full min-w-[760px] text-left text-[14.5px]">
-            <thead className="border-b border-[#dce5ee] bg-[#f0f5fb] text-[14px] font-bold text-[#304e6b]">
+          <table className="w-full min-w-[780px] text-left text-[14px]">
+            <thead className="border-b border-[#dce5ee] bg-[#f0f5fb] text-[13.5px] font-bold text-[#304e6b]">
               <tr>
-                <th className="px-3.5 py-3">Họ tên / Email</th>
-                <th className="px-3.5 py-3">Vai trò</th>
-                <th className="px-3.5 py-3">MSSV / Lớp</th>
-                <th className="px-3.5 py-3">Trạng thái</th>
-                <th className="px-3.5 py-3 text-right">Thao tác</th>
+                <th className="whitespace-nowrap px-4 py-3">Họ tên / Email</th>
+                <th className="whitespace-nowrap px-4 py-3">Vai trò</th>
+                <th className="whitespace-nowrap px-4 py-3">MSSV / Lớp</th>
+                <th className="whitespace-nowrap px-4 py-3">Trạng thái</th>
+                <th className="whitespace-nowrap px-4 py-3 text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#dce5ee]">
@@ -552,13 +552,13 @@ export function AccountsSection() {
               ) : (
                 users.map((u) => (
                   <tr key={u.id} className="hover:bg-[#f7faff]">
-                    <td className="px-3.5 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <p className="font-semibold text-[#152a42]">{u.fullName}</p>
                       <p className="text-[13px] text-[#4e647b]">{u.email}</p>
                     </td>
-                    <td className="px-3.5 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-1 text-[13px] font-semibold ${
+                        className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-semibold ${
                           u.role === "STUDENT"
                             ? "bg-[#e9f2fc] text-[#164c7e]"
                             : "bg-[#f1edf7] text-[#553c78]"
@@ -567,7 +567,7 @@ export function AccountsSection() {
                         {u.role === "STUDENT" ? "Sinh viên" : "Giảng viên"}
                       </span>
                     </td>
-                    <td className="px-3.5 py-3 tabular-nums">
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums">
                       {u.role === "STUDENT" ? (
                         <div>
                           <p className="font-semibold text-[#152a42]">{u.studentCode || "—"}</p>
@@ -582,15 +582,15 @@ export function AccountsSection() {
                         <span className="text-[#4e647b]">—</span>
                       )}
                     </td>
-                    <td className="px-3.5 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <StatusBadge account={u} />
                     </td>
-                    <td className="px-3.5 py-3 text-right">
+                    <td className="whitespace-nowrap px-4 py-3 text-right">
                       {u.isDeleted ? (
                         <button
                           type="button"
                           onClick={() => handleRestore(u)}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[9px] border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[13.5px] font-semibold text-emerald-700 hover:bg-emerald-100"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[9px] border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[13.5px] font-semibold text-emerald-700 hover:bg-emerald-100"
                         >
                           <RotateCcw className="h-4 w-4" />
                           Khôi phục
@@ -621,7 +621,7 @@ export function AccountsSection() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
+              className="min-h-[38px] rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
             >
               Trước
             </button>
@@ -629,7 +629,7 @@ export function AccountsSection() {
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
+              className="min-h-[38px] rounded-[9px] border border-[#c6d4e4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#152a42] hover:bg-[#edf4fb] disabled:opacity-40"
             >
               Sau
             </button>
@@ -944,20 +944,20 @@ function EditUserModal({ user, onClose, onSaved }) {
   }
 
   return (
-    <Modal open={Boolean(user)} onClose={onClose} title="Cập nhật thông tin tài khoản">
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+    <Modal open={Boolean(user)} onClose={onClose} icon={Pencil} title="Cập nhật thông tin tài khoản">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <Alert tone="error" message={error} onDismiss={() => setError("")} />
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[#152a42]">Họ và tên</label>
+          <label className="mb-1.5 block text-sm font-semibold text-[#152a42]">Họ và tên</label>
           <input
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-[9px] border border-[#c6d4e4] px-3 py-2 text-sm"
+            className="min-h-[42px] w-full rounded-[9px] border border-[#c6d4e4] bg-white px-3 py-2 text-sm text-[#152a42] outline-none focus:border-[#0759a2] focus:ring-2 focus:ring-[#0759a2]/20"
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[#152a42]">Email</label>
+          <label className="mb-1.5 block text-sm font-semibold text-[#152a42]">Email</label>
           <div className="flex min-h-[42px] overflow-hidden rounded-[9px] border border-[#c6d4e4] bg-white focus-within:border-[#0759a2] focus-within:ring-2 focus-within:ring-[#0759a2]/20">
             <div className="relative flex-1 min-w-0">
               <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4e647b]" />
@@ -982,13 +982,17 @@ function EditUserModal({ user, onClose, onSaved }) {
           ) : null}
         </div>
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="rounded-[9px] border border-[#c6d4e4] px-4 py-2 text-sm font-semibold">
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-[42px] rounded-[9px] border border-[#c6d4e4] bg-white px-4 py-2 text-sm font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
+          >
             Hủy
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-[9px] bg-[#0759a2] px-4 py-2 text-sm font-semibold text-white hover:bg-[#064985]"
+            className="min-h-[42px] rounded-[9px] bg-[#0759a2] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#064985] disabled:opacity-60"
           >
             {submitting ? "Đang lưu..." : "Lưu thay đổi"}
           </button>
@@ -1035,41 +1039,46 @@ function ResetPasswordModal({ user, onClose, onReset }) {
     <Modal
       open={Boolean(user)}
       onClose={onClose}
+      icon={KeyRound}
       title="Đặt lại mật khẩu"
       subtitle={user ? `${user.fullName} (${user.email})` : ""}
     >
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <Alert tone="error" message={error} onDismiss={() => setError("")} />
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[#152a42]">Mật khẩu mới (tối thiểu 8 ký tự)</label>
+          <label className="mb-1.5 block text-sm font-semibold text-[#152a42]">Mật khẩu mới (tối thiểu 8 ký tự)</label>
           <input
             type="password"
             required
             minLength={8}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full rounded-[9px] border border-[#c6d4e4] px-3 py-2 text-sm"
+            className="min-h-[42px] w-full rounded-[9px] border border-[#c6d4e4] bg-white px-3 py-2 text-sm text-[#152a42] outline-none focus:border-[#0759a2] focus:ring-2 focus:ring-[#0759a2]/20"
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[#152a42]">Xác nhận mật khẩu mới</label>
+          <label className="mb-1.5 block text-sm font-semibold text-[#152a42]">Xác nhận mật khẩu mới</label>
           <input
             type="password"
             required
             minLength={8}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full rounded-[9px] border border-[#c6d4e4] px-3 py-2 text-sm"
+            className="min-h-[42px] w-full rounded-[9px] border border-[#c6d4e4] bg-white px-3 py-2 text-sm text-[#152a42] outline-none focus:border-[#0759a2] focus:ring-2 focus:ring-[#0759a2]/20"
           />
         </div>
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="rounded-[9px] border border-[#c6d4e4] px-4 py-2 text-sm font-semibold">
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-[42px] rounded-[9px] border border-[#c6d4e4] bg-white px-4 py-2 text-sm font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
+          >
             Hủy
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-[9px] bg-[#0759a2] px-4 py-2 text-sm font-semibold text-white hover:bg-[#064985]"
+            className="min-h-[42px] rounded-[9px] bg-[#0759a2] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#064985] disabled:opacity-60"
           >
             {submitting ? "Đang xử lý..." : "Đặt lại mật khẩu"}
           </button>
@@ -1111,10 +1120,11 @@ function DeleteStudentModal({ user, onClose, onDeleted }) {
     <Modal
       open={Boolean(user)}
       onClose={onClose}
+      icon={Trash2}
       title="Xóa sinh viên vào thùng rác"
       subtitle={user ? `${user.fullName} — MSSV ${user.studentCode}` : ""}
     >
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <Alert tone="error" message={error} onDismiss={() => setError("")} />
         <p className="text-sm text-[#4e647b]">
           Lịch sử điểm danh vẫn được giữ nguyên và có thể khôi phục từ bộ lọc <strong>Đã xóa vào thùng rác</strong>. Nhập đúng{" "}
@@ -1125,16 +1135,20 @@ function DeleteStudentModal({ user, onClose, onDeleted }) {
           value={confirmationText}
           onChange={(e) => setConfirmationText(e.target.value)}
           placeholder="Nhập XÓA"
-          className="w-full rounded-[9px] border border-[#c6d4e4] px-3 py-2 text-sm"
+          className="min-h-[42px] w-full rounded-[9px] border border-[#c6d4e4] bg-white px-3 py-2 text-sm text-[#152a42] outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20"
         />
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="rounded-[9px] border border-[#c6d4e4] px-4 py-2 text-sm font-semibold">
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-[42px] rounded-[9px] border border-[#c6d4e4] bg-white px-4 py-2 text-sm font-semibold text-[#152a42] transition hover:bg-[#edf4fb]"
+          >
             Hủy
           </button>
           <button
             type="submit"
             disabled={submitting || confirmationText !== "XÓA"}
-            className="rounded-[9px] bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+            className="min-h-[42px] rounded-[9px] bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:opacity-50"
           >
             {submitting ? "Đang xóa..." : "Xác nhận xóa"}
           </button>

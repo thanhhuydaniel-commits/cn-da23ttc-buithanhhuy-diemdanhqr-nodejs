@@ -71,33 +71,28 @@ export function ExcelImportSection() {
   return (
     <div className="space-y-5">
       <div className="flex min-h-[46px] flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[clamp(1.65rem,3vw,2.2rem)] font-bold leading-tight tracking-tight text-[#152a42]">
+        <h1 className="text-2xl font-bold leading-tight tracking-tight text-[#002855] sm:text-[1.75rem]">
           Nhập sinh viên từ Excel
         </h1>
+        <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0288d1] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0277bd]">
+          <UploadCloud className="h-[18px] w-[18px]" />
+          <span>Chọn file .xlsx</span>
+          <input type="file" accept=".xlsx" onChange={handleFileChange} className="hidden" />
+        </label>
       </div>
-      <div className="rounded-2xl border border-[#dce5ee] bg-white p-4 sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-base font-semibold text-[#152a42]">Tải lên danh sách sinh viên (.xlsx)</h2>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
-            <UploadCloud className="h-4 w-4 text-[#0288d1]" />
-            <span>Chọn file .xlsx</span>
-            <input type="file" accept=".xlsx" onChange={handleFileChange} className="hidden" />
-          </label>
-        </div>
 
-        {file ? (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50/70 px-4 py-3">
-            <div className="flex items-center gap-2.5 text-sm">
-              <FileSpreadsheet className="h-5 w-5 text-[#0288d1]" />
-              <span className="font-medium text-slate-900">{file.name}</span>
-              <span className="text-xs text-slate-500">({Math.round(file.size / 1024)} KB)</span>
-            </div>
-            <div className="flex gap-2">
+      <div className="rounded-xl border border-[#d6e0eb] bg-white p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-base font-bold text-[#002855]">Tệp danh sách sinh viên (.xlsx, tối đa 2MB)</h2>
+          </div>
+          {file ? (
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={loading}
                 onClick={handlePreview}
-                className="rounded-lg bg-[#002855] px-4 py-2 text-sm font-medium text-white hover:bg-[#001b3a] disabled:opacity-50"
+                className="min-h-[42px] whitespace-nowrap rounded-[9px] bg-[#002855] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#001b3a] disabled:opacity-50"
               >
                 {loading ? "Đang kiểm tra..." : "Xem trước dữ liệu"}
               </button>
@@ -110,14 +105,32 @@ export function ExcelImportSection() {
                   (preview?.summary?.readyCount ?? 0) === 0
                 }
                 onClick={handleConfirm}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0288d1] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0277bd] disabled:opacity-50"
+                className="inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-[9px] bg-[#0288d1] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#0277bd] disabled:opacity-50"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 Xác nhận nhập
               </button>
             </div>
+          ) : null}
+        </div>
+
+        {file ? (
+          <div className="mt-4 flex flex-wrap items-center gap-2.5 rounded-lg border border-[#bcd8f1] bg-[#f0f7fd] px-4 py-3 text-sm">
+            <FileSpreadsheet className="h-5 w-5 shrink-0 text-[#0288d1]" />
+            <span className="font-semibold text-[#152a42]">{file.name}</span>
+            <span className="tabular-nums text-xs font-medium text-[#4e647b]">
+              ({Math.round(file.size / 1024)} KB)
+            </span>
           </div>
-        ) : null}
+        ) : (
+          <div className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-[#c6d4e4] bg-[#f8fbfe] px-4 py-8 text-center">
+            <FileSpreadsheet className="h-8 w-8 text-[#0288d1]" />
+            <p className="mt-2 text-sm font-semibold text-[#152a42]">Chưa chọn tệp Excel</p>
+            <p className="mt-1 text-xs text-[#4e647b]">
+              Hỗ trợ định dạng .xlsx (cột MSSV, Họ tên, Mã lớp).
+            </p>
+          </div>
+        )}
       </div>
 
       <Alert
@@ -127,69 +140,96 @@ export function ExcelImportSection() {
       />
 
       {summary ? (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#dce5ee] bg-white px-5 py-3.5">
-            <p className="text-[13.5px] font-semibold text-[#4e647b]">Tổng dòng</p>
-            <p className="mt-1 text-[clamp(1.45rem,2.6vw,1.85rem)] font-bold leading-tight tabular-nums text-[#002855]">
+        <section
+          className="grid grid-cols-2 overflow-hidden rounded-xl border border-[#d6e0eb] bg-white lg:grid-cols-4"
+          aria-label="Tổng quan kết quả nhập Excel"
+        >
+          <div className="px-4 py-3 sm:px-5 sm:py-3.5">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#002855]" aria-hidden="true" />
+              <span className="text-[13px] font-semibold text-[#4e647b]">Tổng dòng</span>
+            </div>
+            <strong className="mt-1 block text-[26px] font-bold leading-tight tabular-nums text-[#002855] sm:text-[30px]">
               {summary.total ?? rows.length}
-            </p>
+            </strong>
           </div>
-          <div className="rounded-xl border border-[#dce5ee] bg-white px-5 py-3.5">
-            <p className="text-[13.5px] font-semibold text-[#4e647b]">Hợp lệ / Đã tạo</p>
-            <p className="mt-1 text-[clamp(1.45rem,2.6vw,1.85rem)] font-bold leading-tight tabular-nums text-[#126344]">
+
+          <div className="border-l border-[#e6eef7] px-4 py-3 sm:px-5 sm:py-3.5">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#126344]" aria-hidden="true" />
+              <span className="text-[13px] font-semibold text-[#4e647b]">Hợp lệ / Đã tạo</span>
+            </div>
+            <strong className="mt-1 block text-[26px] font-bold leading-tight tabular-nums text-[#126344] sm:text-[30px]">
               {summary.createdCount ?? summary.readyCount ?? 0}
-            </p>
+            </strong>
           </div>
-          <div className="rounded-xl border border-[#dce5ee] bg-white px-5 py-3.5">
-            <p className="text-[13.5px] font-semibold text-[#4e647b]">Đã tồn tại / Bỏ qua</p>
-            <p className="mt-1 text-[clamp(1.45rem,2.6vw,1.85rem)] font-bold leading-tight tabular-nums text-[#8a4c13]">
+
+          <div className="border-t border-[#e6eef7] px-4 py-3 sm:px-5 sm:py-3.5 lg:border-l lg:border-t-0">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#8a4c13]" aria-hidden="true" />
+              <span className="text-[13px] font-semibold text-[#4e647b]">Đã tồn tại / Bỏ qua</span>
+            </div>
+            <strong className="mt-1 block text-[26px] font-bold leading-tight tabular-nums text-[#8a4c13] sm:text-[30px]">
               {summary.skippedCount ?? 0}
-            </p>
+            </strong>
           </div>
-          <div className="rounded-xl border border-[#dce5ee] bg-white px-5 py-3.5">
-            <p className="text-[13.5px] font-semibold text-[#4e647b]">Dòng lỗi</p>
-            <p className="mt-1 text-[clamp(1.45rem,2.6vw,1.85rem)] font-bold leading-tight tabular-nums text-[#9a303d]">
+
+          <div className="border-l border-t border-[#e6eef7] px-4 py-3 sm:px-5 sm:py-3.5 lg:border-t-0">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#9a303d]" aria-hidden="true" />
+              <span className="text-[13px] font-semibold text-[#4e647b]">Dòng lỗi</span>
+            </div>
+            <strong className="mt-1 block text-[26px] font-bold leading-tight tabular-nums text-[#9a303d] sm:text-[30px]">
               {summary.errorCount ?? 0}
-            </p>
+            </strong>
           </div>
-        </div>
+        </section>
       ) : null}
 
       {rows.length > 0 ? (
-        <div className="overflow-hidden rounded-2xl border border-[#dce5ee] bg-white p-4 sm:p-6">
-          <div className="max-h-[400px] overflow-auto rounded-[10px] border border-[#dce5ee]">
-            <table className="w-full min-w-[650px] text-left text-[14.5px]">
-              <thead className="sticky top-0 border-b border-[#dce5ee] bg-[#f0f5fb] text-[14px] font-bold text-[#304e6b]">
+        <div className="overflow-hidden rounded-xl border border-[#d6e0eb] bg-white p-4 sm:p-6">
+          <div className="max-h-[420px] overflow-auto rounded-[10px] border border-[#dce5ee]">
+            <table className="w-full min-w-[760px] text-left text-[14px]">
+              <thead className="sticky top-0 border-b border-[#dce5ee] bg-[#f0f5fb] text-[13.5px] font-bold text-[#304e6b]">
                 <tr>
-                  <th className="px-3.5 py-3">Dòng</th>
-                  <th className="px-3.5 py-3">MSSV</th>
-                  <th className="px-3.5 py-3">Họ tên</th>
-                  <th className="px-3.5 py-3">Email</th>
-                  <th className="px-3.5 py-3">Lớp</th>
-                  <th className="px-3.5 py-3">Kết quả</th>
+                  <th className="whitespace-nowrap px-4 py-3">Dòng</th>
+                  <th className="whitespace-nowrap px-4 py-3">MSSV</th>
+                  <th className="whitespace-nowrap px-4 py-3">Họ tên</th>
+                  <th className="whitespace-nowrap px-4 py-3">Email</th>
+                  <th className="whitespace-nowrap px-4 py-3">Lớp</th>
+                  <th className="whitespace-nowrap px-4 py-3">Kết quả</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#dce5ee]">
                 {rows.map((r, idx) => {
-                  const statusColor =
-                    r.status === "ERROR" || r.error
-                      ? "text-[#9a303d]"
-                      : r.status === "SKIPPED"
-                      ? "text-[#8a4c13]"
-                      : "text-[#126344]";
+                  const isError = r.status === "ERROR" || Boolean(r.error);
+                  const isSkipped = r.status === "SKIPPED";
+                  const badgeClass = isError
+                    ? "bg-[#fcebef] text-[#9a303d]"
+                    : isSkipped
+                    ? "bg-[#fff1cf] text-[#765005]"
+                    : "bg-[#e0f4ea] text-[#126344]";
                   return (
                     <tr key={r.rowNumber ?? idx} className="hover:bg-[#f7faff]">
-                      <td className="px-3.5 py-3 tabular-nums text-[#4e647b]">{r.rowNumber ?? idx + 1}</td>
-                      <td className="px-3.5 py-3 tabular-nums font-semibold text-[#152a42]">
+                      <td className="whitespace-nowrap px-4 py-3 tabular-nums text-[#4e647b]">
+                        {r.rowNumber ?? idx + 1}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 tabular-nums font-semibold text-[#152a42]">
                         {r.studentCode || "—"}
                       </td>
-                      <td className="px-3.5 py-3 text-[#152a42]">{r.fullName || "—"}</td>
-                      <td className="px-3.5 py-3 text-[13.5px] text-[#4e647b]">{r.email || "—"}</td>
-                      <td className="px-3.5 py-3 font-medium text-[#152a42]">
+                      <td className="whitespace-nowrap px-4 py-3 font-medium text-[#152a42]">
+                        {r.fullName || "—"}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[13px] text-[#4e647b]">
+                        {r.email || "—"}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 font-semibold text-[#002855]">
                         {r.studentClassCode || r.classCode || "—"}
                       </td>
-                      <td className="px-3.5 py-3">
-                        <span className={`text-[13.5px] font-semibold ${statusColor}`}>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[12.5px] font-semibold ${badgeClass}`}
+                        >
                           {r.message || r.error || r.status || "Hợp lệ"}
                         </span>
                       </td>
